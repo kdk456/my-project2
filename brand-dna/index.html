@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>나와 닮은 명품 브랜드 DNA 테스트 | 원래는</title>
+<meta name="description" content="에르메스·티파니·까르띠에·샤넬·프라다·롤렉스 중 나와 닮은 브랜드는? 7문항으로 알아보고, 그 브랜드의 '원래는' 이야기까지 확인해보세요." />
+
+<!-- OpenGraph / KakaoTalk link preview -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="원래는" />
+<meta property="og:title" content="나와 닮은 명품 브랜드 DNA는? (1분 성향 테스트)" />
+<meta property="og:description" content="에르메스·티파니·까르띠에·샤넬·프라다·롤렉스 중 나와 닮은 브랜드는? 7문항으로 알아보고, 그 브랜드의 '원래는' 이야기까지." />
+<meta property="og:url" content="https://kdk456.github.io/my-project2/brand-dna/" />
+<meta property="og:image" content="https://kdk456.github.io/my-project2/brand-dna/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="원래는 - 나와 닮은 명품 브랜드 DNA 테스트" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="나와 닮은 명품 브랜드 DNA는?" />
+<meta name="twitter:description" content="7문항으로 알아보는 나의 명품 브랜드 DNA와 그 브랜드의 '원래는' 이야기" />
+<meta name="twitter:image" content="https://kdk456.github.io/my-project2/brand-dna/og-image.png" />
+<meta name="theme-color" content="#F6F4EF" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=Bodoni+Moda:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #ECE8DF;
+    --ink: #141416;
+    --muted: #66635E;
+    --line: rgba(20, 20, 22, 0.12);
+    --accent: #FF5A1F;
+    --accent-soft: rgba(255, 90, 31, 0.12);
+    --gold: #B89342;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --surface: #1A1A1E;
+      --surface-2: #242429;
+      --ink: #F5F4F0;
+      --muted: #A19D95;
+      --line: rgba(245, 244, 240, 0.12);
+      --accent: #FF6B35;
+      --accent-soft: rgba(255, 107, 53, 0.16);
+      --gold: #D6B260;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100%;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 18px calc(36px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .issue-tag {
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Hahmlet', serif;
+    font-size: 28px;
+    line-height: 1.28;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 22px;
+  }
+  .preview-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .mini-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 8px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+  .mini-pill svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+  }
+  .btn-primary {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-secondary {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .progress-wrap { margin-bottom: 18px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .bar-bg {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .q-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 21px;
+    line-height: 1.38;
+    margin: 0 0 18px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    text-align: left;
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .opt-btn:active {
+    transform: scale(0.985);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .back-link {
+    background: none; border: 0; color: var(--muted);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 12px 0 0; cursor: pointer;
+  }
+  .result-hero {
+    text-align: center;
+    padding: 22px 16px 20px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    margin-bottom: 18px;
+  }
+  .result-emblem {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .result-emblem svg {
+    width: 64px;
+    height: 64px;
+    display: block;
+  }
+  .result-brand-en {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .result-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 25px;
+    margin: 0 0 6px;
+  }
+  .result-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .section-box {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .section-text {
+    font-size: 14.5px;
+    margin: 0;
+    color: var(--ink);
+  }
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .match-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .match-box b { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .toast {
+    text-align: center;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    min-height: 20px;
+    margin-top: 8px;
+  }
+  .hidden { display: none; }
+  .footer {
+    margin-top: auto;
+    padding-top: 26px;
+    text-align: center;
+  }
+  .yt-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .yt-cta:active { transform: scale(0.98); border-color: var(--accent); }
+  .yt-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 16px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 9px;
+    line-height: 1;
+  }
+  .footer-note {
+    font-family: 'Hahmlet', serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 12px 0 0;
+    letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">원래는<span class="dot"></span></div>
+    <div class="issue-tag">BRAND DNA TEST</div>
+  </header>
+
+  <!-- INTRO -->
+  <section id="view-intro" class="card">
+    <div class="kicker">1분 성향 테스트 · 7문항</div>
+    <h1>나와 닮은<br>명품 브랜드 DNA는?</h1>
+    <p class="lead">겉모습 말고, 내 평소 선택과 기질로 알아보는 브랜드 아카이브. 마지막엔 그 브랜드의 진짜 ‘원래 이야기’까지 알려드려요.</p>
+    <div class="preview-strip">
+      <div class="mini-pill" data-brand="hermes"><span>에르메스</span></div>
+      <div class="mini-pill" data-brand="tiffany"><span>티파니</span></div>
+      <div class="mini-pill" data-brand="cartier"><span>까르띠에</span></div>
+      <div class="mini-pill" data-brand="chanel"><span>샤넬</span></div>
+      <div class="mini-pill" data-brand="prada"><span>프라다</span></div>
+      <div class="mini-pill" data-brand="rolex"><span>롤렉스</span></div>
+    </div>
+    <button class="btn-primary" onclick="startTest()">테스트 시작하기</button>
+    <div id="last-saved-note" class="toast"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-step">Q1 / 7</span>
+        <span id="q-pct">14%</span>
+      </div>
+      <div class="bar-bg"><div id="q-bar" class="bar-fill" style="width:14%"></div></div>
+    </div>
+    <h2 id="q-title" class="q-title"></h2>
+    <div id="q-options" class="options"></div>
+    <button id="btn-prev" class="back-link hidden" onclick="prevQuestion()">← 이전 질문으로</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="card hidden">
+    <div class="result-hero">
+      <div id="r-emblem" class="result-emblem"></div>
+      <div id="r-en" class="result-brand-en"></div>
+      <h2 id="r-title" class="result-title"></h2>
+      <p id="r-sub" class="result-sub"></p>
+    </div>
+
+    <p id="r-desc" class="section-text"></p>
+
+    <div class="section-box">
+      <div class="section-label">알고 보면 ‘원래는’</div>
+      <p id="r-origin" class="section-text"></p>
+    </div>
+
+    <div class="match-row">
+      <div class="match-box"><b>찰떡궁합 브랜드</b><span id="r-best"></span></div>
+      <div class="match-box"><b>은근 다른 결</b><span id="r-diff"></span></div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button class="btn-primary" onclick="downloadCard()">결과 이미지 카드 저장하기</button>
+      <button class="btn-secondary" onclick="shareTest()">테스트 링크 공유하기</button>
+      <button class="btn-secondary" onclick="restartTest()">다시 테스트하기</button>
+      <div id="save-toast" class="toast"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a class="yt-cta" href="https://www.youtube.com/@wonraeneun" target="_blank" rel="noopener">
+      <span class="yt-badge">▶</span> 유튜브 「원래는」 채널 보러가기
+    </a>
+    <p class="footer-note">세상의 모든 브랜드엔, ‘원래’가 있습니다.</p>
+  </footer>
+</div>
+
+<script>
+const BRAND_SVGS = {
+  hermes: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="#E8601C"/>
+    <path d="M21 19V45M43 19V45M21 32H43" stroke="#FFF8F0" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="32" cy="14" r="2.5" fill="#FFF8F0"/>
+    <path d="M16 49H48" stroke="#FFF8F0" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+  </svg>`,
+  tiffany: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="#81D8D0"/>
+    <polygon points="32,14 48,27 32,50 16,27" stroke="#141416" stroke-width="2.6" fill="#E9FBFA"/>
+    <path d="M16 27H48M24 14L27 27L32 50L37 27L40 14" stroke="#141416" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>`,
+  cartier: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="#7D1823"/>
+    <rect x="19" y="13" width="26" height="38" rx="4" stroke="#F4E2B8" stroke-width="2.6" fill="#181214"/>
+    <rect x="23" y="17" width="18" height="30" rx="2" stroke="#F4E2B8" stroke-width="1.2" opacity="0.6"/>
+    <path d="M32 32V23M32 32L38 36" stroke="#F4E2B8" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="47" cy="32" r="2.2" fill="#63B8FF"/>
+  </svg>`,
+  chanel: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="#17171A" stroke="#D6B260" stroke-width="1.6"/>
+    <path d="M22 22C28.5 22 33 26.5 33 32C33 37.5 28.5 42 22 42" stroke="#F5F4F0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M42 22C35.5 22 31 26.5 31 32C31 37.5 35.5 42 42 42" stroke="#F5F4F0" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  prada: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="#232328"/>
+    <polygon points="14,19 50,19 32,49" fill="#F5F4F0"/>
+    <polygon points="21,23 43,23 32,42" fill="#232328"/>
+    <circle cx="32" cy="29" r="2.4" fill="#F5F4F0"/>
+  </svg>`,
+  rolex: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="#0A4F38"/>
+    <path d="M18 42L15 24L25 32L32 19L39 32L49 24L46 42H18Z" stroke="#E5C46D" stroke-width="2.6" stroke-linejoin="round" fill="rgba(229,196,109,0.16)"/>
+    <circle cx="15" cy="22" r="2.2" fill="#E5C46D"/>
+    <circle cx="32" cy="17" r="2.4" fill="#E5C46D"/>
+    <circle cx="49" cy="22" r="2.2" fill="#E5C46D"/>
+    <rect x="19" y="45" width="26" height="3.2" rx="1.6" fill="#E5C46D"/>
+  </svg>`
+};
+
+document.querySelectorAll(".mini-pill").forEach(el => {
+  const b = el.getAttribute("data-brand");
+  if (BRAND_SVGS[b]) {
+    el.insertAdjacentHTML("afterbegin", BRAND_SVGS[b]);
+  }
+});
+
+const QUESTIONS = [
+  {
+    q: "주말에 큰맘 먹고 물건을 하나 산다면, 내 손이 가는 기준은?",
+    opts: [
+      { t: "남들 다 아는 것보다 10년 뒤에도 묵직한 장인정신", s: { hermes: 2, rolex: 2 } },
+      { t: "첫눈에 기분 좋아지는 색감과 설레는 패키지", s: { tiffany: 2, chanel: 1 } },
+      { t: "선 깔끔하고 군더더기 없는 구조적 디자인", s: { prada: 2, cartier: 1 } },
+      { t: "유행 타지 않고 어디에나 찰떡인 클래식", s: { chanel: 2, cartier: 2 } }
+    ]
+  },
+  {
+    q: "갑작스러운 위기가 터졌을 때, 나의 해결 스타일은?",
+    opts: [
+      { t: "안 되던 판을 아예 새 업종·새 방식으로 뒤집어 버린다", s: { hermes: 2, prada: 1 } },
+      { t: "불편한 걸 직접 고쳐서 새로운 표준을 만들어 버린다", s: { cartier: 2, rolex: 1 } },
+      { t: "남들이 무심히 지나친 디테일 하나에서 돌파구를 찾는다", s: { tiffany: 2, chanel: 1 } },
+      { t: "흔들리지 않고 기본기와 내구성으로 버텨 이긴다", s: { rolex: 2, hermes: 1 } }
+    ]
+  },
+  {
+    q: "친구들이 나한테 자주 하는 말은?",
+    opts: [
+      { t: "“너 은근 자기 기준 확고하고 쉽게 안 흔들려”", s: { rolex: 2, hermes: 1 } },
+      { t: "“너 센스 있고 분위기 되게 잘 살린다”", s: { tiffany: 2, chanel: 2 } },
+      { t: "“너 머리 진짜 빠르고 실용적인데 힙해”", s: { prada: 2, cartier: 1 } },
+      { t: "“너랑 있으면 뭔가 믿음직하고 격이 있어 보여”", s: { hermes: 2, cartier: 2 } }
+    ]
+  },
+  {
+    q: "내가 제일 참기 힘든 건?",
+    opts: [
+      { t: "대충 만든 티가 나는 허술한 마감", s: { hermes: 2, rolex: 2 } },
+      { t: "남들 따라 하기만 하고 자기 색깔 없는 것", s: { chanel: 2, prada: 2 } },
+      { t: "답답하고 구식이라 불편한데 그냥 쓰는 것", s: { cartier: 2, tiffany: 1 } },
+      { t: "진심이나 스토리 없이 겉만 번지르르한 것", s: { tiffany: 2, hermes: 1 } }
+    ]
+  },
+  {
+    q: "모임에서 내 포지션에 가장 가까운 건?",
+    opts: [
+      { t: "말수는 적어도 한마디 하면 다들 고개 끄덕이는 실세", s: { hermes: 2, rolex: 1 } },
+      { t: "분위기 띄우고 사진·선물·장소 센스 챙기는 무드메이커", s: { tiffany: 2, chanel: 1 } },
+      { t: "깔끔하게 일정·역할 정리해서 판을 굴리는 디렉터", s: { prada: 2, cartier: 2 } },
+      { t: "자유분방해 보여도 은근 핵심을 쥐고 있는 주인공", s: { chanel: 2, tiffany: 1 } }
+    ]
+  },
+  {
+    q: "타임머신을 타고 브랜드 창업자로 간다면, 내가 끌리는 시작점은?",
+    opts: [
+      { t: "귀족용 말 안장 만들다 가방으로 대박 내기", s: { hermes: 3 } },
+      { t: "작은 문구점에서 시작해 전 세계 약혼반지 표준 만들기", s: { tiffany: 3 } },
+      { t: "비행기 조종사 친구 부탁으로 세계 첫 남성 손목시계 만들기", s: { cartier: 3 } },
+      { t: "무거운 코르셋 벗어던지고 편한 저지 원단으로 혁명 일으키기", s: { chanel: 3 } }
+    ]
+  },
+  {
+    q: "인생에서 내가 가장 중요하게 생각하는 한 단어는?",
+    opts: [
+      { t: "장인정신 (시간이 지나도 안 깎이는 가치)", s: { hermes: 2, rolex: 2 } },
+      { t: "설렘 (사람 마음 움직이는 한 끗)", s: { tiffany: 2, chanel: 1 } },
+      { t: "혁신 (기존 틀을 깨는 발상)", s: { cartier: 2, prada: 2 } },
+      { t: "자유 (남 눈치 안 보는 나다움)", s: { chanel: 2, prada: 1 } }
+    ]
+  }
+];
+
+const RESULTS = {
+  hermes: {
+    color: "#E8601C",
+    en: "HERMÈS DNA",
+    title: "타협 없는 장인, 에르메스형",
+    sub: "조용하지만 가장 단단한 기준을 가진 사람",
+    desc: "겉으로 요란하게 드러내지 않아도, 한번 잡은 기준과 디테일은 끝까지 지키는 타입이에요. 빠르게 유행 타고 사라지는 것보다 시간이 쌓일수록 가치가 올라가는 사람과 일을 좋아합니다.",
+    origin: "에르메스는 원래 1837년 파리에서 ‘말 안장’을 만들던 공방이었어요. 자동차 때문에 망할 뻔했지만 가죽 바느질 기술로 살아남았고, 오렌지 박스도 2차 대전 때 종이가 부족해 남은 주황색 재고를 쓴 게 시그니처가 됐죠.",
+    best: "롤렉스형 (묵직한 신뢰)",
+    diff: "샤넬형 (자유로운 파격)"
+  },
+  tiffany: {
+    color: "#81D8D0",
+    en: "TIFFANY & CO. DNA",
+    title: "설렘의 설계자, 티파니형",
+    sub: "사소한 디테일로 사람 마음을 여는 센스파",
+    desc: "누군가의 특별한 순간을 기억에 남게 만드는 감각이 뛰어나요. 딱딱한 실용성만 따지기보다 ‘이거 받으면 기분 좋겠다’ 싶은 색감과 스토리 한 끗을 기가 막히게 찾아냅니다.",
+    origin: "티파니는 원래 1837년 뉴욕에서 문구류·도자기를 팔던 작은 ‘문구점’이었어요. 첫날 매출이 겨우 4달러 98센트였지만, 울새 알 색깔 민트박스와 다이아를 공중에 띄운 6발 반지로 약혼반지의 표준이 됐죠.",
+    best: "샤넬형 (감각 시너지)",
+    diff: "프라다형 (이성적 구조)"
+  },
+  cartier: {
+    color: "#7D1823",
+    en: "CARTIER DNA",
+    title: "우아한 발명가, 까르띠에형",
+    sub: "불편함을 멋진 표준으로 바꾸는 문제 해결사",
+    desc: "겉보기엔 차분하고 클래식해 보이지만, 머릿속은 늘 ‘이거 더 편하고 멋지게 못 바꾸나?’ 돌아가는 실용적 아이디어뱅크예요. 친구 부탁 하나도 근사한 작품으로 해결해 줍니다.",
+    origin: "손목시계를 세상에 퍼뜨린 건 시계 회사가 아니라 보석상 까르띠에였어요. 1904년 비행기 조종사 친구가 ‘하늘에서 회중시계 꺼내기 힘들다’고 하자 세계 첫 남성용 손목시계(산토스)를 만들어줬죠.",
+    best: "프라다형 (완벽한 기획)",
+    diff: "티파니형 (감성 우선)"
+  },
+  chanel: {
+    color: "#17171A",
+    en: "CHANEL DNA",
+    title: "틀 깨는 아이콘, 샤넬형",
+    sub: "남들 기준보다 내 주관이 먼저인 자유영혼",
+    desc: "“원래 다 그래”라는 말을 제일 싫어하고, 내가 편하고 멋지면 그게 곧 유행이 되는 타입이에요. 솔직하고 당당한 매력 덕분에 주변 사람들이 은근히 당신의 선택을 따라 하게 됩니다.",
+    origin: "샤넬의 창립자 코코 샤넬은 원래 ‘모자 가게’에서 시작했고, 여성들이 숨 막히는 코르셋을 입던 시절에 남성용 속옷 원단(저지)으로 편한 옷을 만들어 패션 혁명을 일으켰어요.",
+    best: "티파니형 (매력 폭발)",
+    diff: "에르메스형 (보수적 정석)"
+  },
+  prada: {
+    color: "#232328",
+    en: "PRADA DNA",
+    title: "지적인 미니멀리스트, 프라다형",
+    sub: "감정보다 구조, 힙하고 영리한 전략가",
+    desc: "군더더기 싫어하고 핵심만 깔끔하게 짚어내는 냉철한 감각의 소유자! 남들이 값비싼 겉치레에 열광할 때, 당신은 전혀 예상 못 한 소재와 구조에서 새로운 멋을 찾아냅니다.",
+    origin: "프라다는 원래 1913년 가죽 여행가방 전문점이었다가, 손녀 미우치아 프라다가 군용 낙하산에 쓰던 ‘포코노 나일론’으로 가방을 만들면서 단숨에 하이패션 판도를 뒤집었죠.",
+    best: "까르띠에형 (이성적 천재)",
+    diff: "티파니형 (로맨틱 무드)"
+  },
+  rolex: {
+    color: "#0A4F38",
+    en: "ROLEX DNA",
+    title: "흔들리지 않는 본질, 롤렉스형",
+    sub: "말보다 결과와 내구성으로 증명하는 실력파",
+    desc: "잠깐 반짝하고 사라지는 것엔 관심이 없어요. 어떤 상황에서도 제 몫을 해내는 탄탄한 기본기와 뚝심이 최대 무기! 주변에서 “역시 믿고 맡길 사람은 너뿐”이라는 소리를 자주 듣습니다.",
+    origin: "롤렉스는 원래 1905년 런던에서 시작한 시계 유통사였는데, 1926년 세계 최초 방수 시계 ‘오이스터’를 증명하려고 영국 해협을 헤엄쳐 건너는 수영선수 손목에 채워 10시간 수영을 시켰죠.",
+    best: "에르메스형 (장인 동맹)",
+    diff: "샤넬형 (즉흥적 파격)"
+  }
+};
+
+let idx = 0;
+let answers = [];
+
+function show(id) {
+  ["view-intro", "view-quiz", "view-result"].forEach(v => {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+}
+
+function startTest() {
+  idx = 0;
+  answers = [];
+  renderQuestion();
+  show("view-quiz");
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[idx];
+  const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+  document.getElementById("q-step").textContent = `Q${idx + 1} / ${QUESTIONS.length}`;
+  document.getElementById("q-pct").textContent = `${pct}%`;
+  document.getElementById("q-bar").style.width = `${pct}%`;
+  document.getElementById("q-title").textContent = item.q;
+  document.getElementById("btn-prev").classList.toggle("hidden", idx === 0);
+
+  const box = document.getElementById("q-options");
+  box.innerHTML = "";
+  item.opts.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectOpt(i);
+    box.appendChild(btn);
+  });
+}
+
+function selectOpt(optIndex) {
+  answers[idx] = optIndex;
+  if (idx + 1 < QUESTIONS.length) {
+    idx++;
+    renderQuestion();
+  } else {
+    finishTest();
+  }
+}
+
+function prevQuestion() {
+  if (idx > 0) {
+    idx--;
+    renderQuestion();
+  }
+}
+
+function finishTest() {
+  const scores = { hermes: 0, tiffany: 0, cartier: 0, chanel: 0, prada: 0, rolex: 0 };
+  answers.forEach((optIdx, qIdx) => {
+    const s = QUESTIONS[qIdx].opts[optIdx].s;
+    Object.keys(s).forEach(k => { scores[k] += s[k]; });
+  });
+  let bestKey = "hermes";
+  let bestVal = -1;
+  Object.keys(scores).forEach(k => {
+    if (scores[k] > bestVal) { bestVal = scores[k]; bestKey = k; }
+  });
+  try { localStorage.setItem("last_brand_dna", bestKey); } catch (e) {}
+  renderResult(bestKey);
+  show("view-result");
+}
+
+function renderResult(key) {
+  const r = RESULTS[key];
+  window.__currentResultKey = key;
+  document.getElementById("r-emblem").innerHTML = BRAND_SVGS[key];
+  document.getElementById("r-en").textContent = r.en;
+  document.getElementById("r-title").textContent = r.title;
+  document.getElementById("r-sub").textContent = r.sub;
+  document.getElementById("r-desc").textContent = r.desc;
+  document.getElementById("r-origin").textContent = r.origin;
+  document.getElementById("r-best").textContent = r.best;
+  document.getElementById("r-diff").textContent = r.diff;
+  document.getElementById("save-toast").textContent = "";
+}
+
+function restartTest() {
+  startTest();
+}
+
+const SHARE_URL = "https://kdk456.github.io/my-project2/brand-dna/";
+
+async function shareTest() {
+  const key = window.__currentResultKey || "hermes";
+  const r = RESULTS[key];
+  const toast = document.getElementById("save-toast");
+  const shareText = `나와 닮은 명품 브랜드 DNA 테스트 🧬 나는 「${r.title}」\n너도 해보고 비교해보자!`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "나와 닮은 명품 브랜드 DNA는?",
+        text: shareText,
+        url: SHARE_URL
+      });
+      toast.textContent = "공유 창을 열었어요!";
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  const copyText = `${shareText}\n${SHARE_URL}`;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(copyText);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = copyText;
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    toast.textContent = "링크를 복사했어요! 카톡에 붙여넣기 해보세요.";
+  } catch (err) {
+    toast.textContent = "링크를 길게 눌러 복사해주세요: " + SHARE_URL;
+  }
+}
+
+function downloadCard() {
+  const key = window.__currentResultKey || "hermes";
+  const r = RESULTS[key];
+  const c = document.createElement("canvas");
+  c.width = 900; c.height = 1120;
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "#141416";
+  ctx.fillRect(0, 0, 900, 1120);
+
+  ctx.strokeStyle = "rgba(255,255,255,0.12)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(36, 36, 828, 1048);
+
+  ctx.fillStyle = "#FF5A1F";
+  ctx.font = "bold 26px sans-serif";
+  ctx.fillText("원래는 · BRAND DNA", 72, 106);
+
+  // Draw crisp brand monogram badge on canvas via SVG Blob
+  const svgBlob = new Blob([BRAND_SVGS[key]], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(svgBlob);
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 72, 145, 96, 96);
+    URL.revokeObjectURL(url);
+
+    ctx.fillStyle = "#D6B260";
+    ctx.font = "bold 24px serif";
+    ctx.fillText(r.en, 72, 290);
+
+    ctx.fillStyle = "#F5F4F0";
+    ctx.font = "bold 46px sans-serif";
+    ctx.fillText(r.title, 72, 355);
+
+    ctx.fillStyle = "#A19D95";
+    ctx.font = "26px sans-serif";
+    ctx.fillText(r.sub, 72, 405);
+
+    ctx.fillStyle = "#222226";
+    ctx.fillRect(72, 455, 756, 390);
+
+    ctx.fillStyle = "#FF5A1F";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText("알고 보면 ‘원래는’", 104, 510);
+
+    ctx.fillStyle = "#EAE8E3";
+    ctx.font = "27px sans-serif";
+    wrapText(ctx, r.origin, 104, 565, 692, 42);
+
+    ctx.fillStyle = "#A19D95";
+    ctx.font = "22px sans-serif";
+    ctx.fillText(`찰떡궁합: ${r.best}`, 72, 930);
+    ctx.fillText("유튜브 @wonraeneun", 72, 1030);
+
+    const a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = `brand-dna-${key}.png`;
+    a.click();
+    document.getElementById("save-toast").textContent = "결과 이미지 카드를 저장했어요!";
+  };
+  img.src = url;
+}
+
+function wrapText(ctx, text, x, y, maxW, lineH) {
+  let line = "";
+  for (let i = 0; i < text.length; i++) {
+    const test = line + text[i];
+    if (ctx.measureText(test).width > maxW && i > 0) {
+      ctx.fillText(line, x, y);
+      line = text[i];
+      y += lineH;
+    } else {
+      line = test;
+    }
+  }
+  ctx.fillText(line, x, y);
+}
+
+try {
+  const prev = localStorage.getItem("last_brand_dna");
+  if (prev && RESULTS[prev]) {
+    document.getElementById("last-saved-note").textContent = `지난번 결과: ${RESULTS[prev].title}`;
+  }
+} catch (e) {}
+</script>
+</body>
+</html>
