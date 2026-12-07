@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+<!-- Google tag (gtag.js) — GA4 「원래는」 / 브랜드 DNA 테스트 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P2N4JY7TB4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P2N4JY7TB4');
+</script>
 <title>나와 닮은 명품 브랜드 DNA 테스트 | 원래는</title>
 <meta name="description" content="에르메스·티파니·까르띠에·샤넬·프라다·롤렉스 중 나와 닮은 브랜드는? 7문항으로 알아보고, 그 브랜드의 '원래는' 이야기까지 확인해보세요." />
 
@@ -665,6 +674,7 @@ function finishTest() {
   Object.keys(scores).forEach(k => {
     if (scores[k] > bestVal) { bestVal = scores[k]; bestKey = k; }
   });
+  if (typeof gtag === 'function') { gtag('event', 'dna_result', { brand_dna: bestKey }); }
   try { localStorage.setItem("last_brand_dna", bestKey); } catch (e) {}
   renderResult(bestKey);
   show("view-result");
