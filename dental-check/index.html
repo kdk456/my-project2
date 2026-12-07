@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+<!-- Google tag (gtag.js) — GA4 「내 이빨 지금 치과 GO?」 / 시뮬연구소 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6D9KWCEMJH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6D9KWCEMJH');
+</script>
+
+<title>내 이빨 지금 치과 GO? | 1분 치아 MBTI 테스트</title>
+<meta name="description" content="찬물에 시린지, 씹을 때 찌릿한지… 6문항으로 내 치아 신호를 확인하고 지금 치과에 가야 하는지 알아보세요." />
+
+<!-- OpenGraph / KakaoTalk link preview -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="시뮬연구소" />
+<meta property="og:title" content="내 이빨, 지금 치과 GO? 🦷 (1분 치아 MBTI)" />
+<meta property="og:description" content="겉은 멀쩡해 보여도 속은 다를 수 있어요. 6문항으로 내 치아 신호를 확인하고 지금 치과에 가야 하는지 알아보세요." />
+<meta property="og:url" content="https://kdk456.github.io/my-project2/dental-check/" />
+<meta property="og:image" content="https://kdk456.github.io/my-project2/dental-check/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="시뮬연구소 - 내 이빨, 지금 치과 GO? 치아 MBTI 테스트" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="내 이빨, 지금 치과 GO? 🦷 (1분 치아 MBTI)" />
+<meta name="twitter:description" content="6문항으로 알아보는 내 치아 신호와 치과 방문 타이밍" />
+<meta name="twitter:image" content="https://kdk456.github.io/my-project2/dental-check/og-image.png" />
+<meta name="theme-color" content="#0B1220" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0B1220;
+    --surface: #121D31;
+    --surface-2: #192842;
+    --ink: #F2F7FF;
+    --muted: #93A7C6;
+    --line: rgba(92, 198, 255, 0.18);
+    --cyan: #5CC6FF;
+    --cyan-soft: rgba(92, 198, 255, 0.14);
+    --amber: #FFC65C;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100%;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 18px calc(36px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+  .issue-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    background: var(--cyan-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 30px;
+    line-height: 1.26;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 20px;
+  }
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .type-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .type-pill:last-child {
+    grid-column: span 2;
+    justify-content: center;
+  }
+  .dot-tag {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .btn-primary {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: var(--cyan);
+    color: #07101C;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-primary:active { transform: scale(0.985); opacity: 0.92; }
+  .btn-secondary {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .progress-wrap { margin-bottom: 18px; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px;
+  }
+  .bar-bg { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--cyan); border-radius: 999px; transition: width 0.25s ease; }
+  .q-title { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 18px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    text-align: left; width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-family: inherit; font-size: 15px; font-weight: 500;
+    cursor: pointer;
+  }
+  .opt-btn:active { border-color: var(--cyan); background: var(--cyan-soft); }
+  .back-link {
+    background: none; border: 0; color: var(--muted);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 12px 0 0; cursor: pointer;
+  }
+  .result-hero {
+    text-align: center;
+    padding: 22px 16px 20px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+  }
+  .result-svg { width: 68px; height: 68px; margin: 0 auto 12px; }
+  .result-svg svg { width: 68px; height: 68px; display: block; }
+  .result-code {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 4px;
+  }
+  .result-title { font-family: 'Do Hyeon', 'Pretendard', sans-serif; font-size: 27px; margin: 0 0 6px; }
+  .result-sub { font-size: 14px; color: var(--muted); margin: 0; }
+  .section-box { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+  .section-label { font-size: 12px; font-weight: 800; color: var(--cyan); margin-bottom: 6px; }
+  .section-text { font-size: 14.5px; margin: 0; }
+  .disclaimer {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .toast { text-align: center; font-size: 13px; color: var(--cyan); font-weight: 600; min-height: 20px; margin-top: 8px; }
+  .yt-cta {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .yt-cta:active { background: var(--cyan-soft); }
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark"><span class="pulse"></span>시뮬연구소</div>
+    <div class="issue-tag">DENTAL CHECK</div>
+  </header>
+
+  <section id="view-intro" class="card">
+    <div class="kicker">1분 치아 MBTI · 6문항</div>
+    <h1>내 이빨,<br>지금 치과 GO?</h1>
+    <p class="lead">겉은 멀쩡해 보여도 속은 다를 수 있어요. 요즘 내 치아 신호 6가지만 눌러보면 딱 정해드려요!</p>
+    <div class="type-grid">
+      <div class="type-pill"><span class="dot-tag" style="background:#4CE0B3"></span>철벽 관리왕형</div>
+      <div class="type-pill"><span class="dot-tag" style="background:#5CC6FF"></span>스마일 패스형</div>
+      <div class="type-pill"><span class="dot-tag" style="background:#FFC65C"></span>생각나면 치과 GO형</div>
+      <div class="type-pill"><span class="dot-tag" style="background:#FF8A3D"></span>이번 주 치과 GO형</div>
+      <div class="type-pill"><span class="dot-tag" style="background:#FF4D5A"></span>당장 오늘 치과 GO형 (미루면 신경치료각!)</div>
+    </div>
+    <button class="btn-primary" onclick="startTest()">내 치아 상태 체크하기</button>
+    <div id="last-note" class="toast"></div>
+  </section>
+
+  <section id="view-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-step">Q1 / 6</span>
+        <span id="q-pct">17%</span>
+      </div>
+      <div class="bar-bg"><div id="q-bar" class="bar-fill" style="width:17%"></div></div>
+    </div>
+    <h2 id="q-title" class="q-title"></h2>
+    <div id="q-options" class="options"></div>
+    <button id="btn-prev" class="back-link hidden" onclick="prevQuestion()">← 이전 질문으로</button>
+  </section>
+
+  <section id="view-result" class="card hidden">
+    <div class="result-hero">
+      <div id="r-svg" class="result-svg"></div>
+      <div id="r-code" class="result-code"></div>
+      <h2 id="r-title" class="result-title"></h2>
+      <p id="r-sub" class="result-sub"></p>
+    </div>
+
+    <p id="r-desc" class="section-text"></p>
+
+    <div class="section-box">
+      <div class="section-label">💡 시뮬연구소 한 줄 처방</div>
+      <p id="r-tip" class="section-text"></p>
+    </div>
+
+    <div class="disclaimer">※ 본 테스트는 재미와 참고용 자가 체크이며, 실제 통증이나 이상이 느껴지면 치과 전문의 진료를 받아주세요.</div>
+
+    <div style="margin-top:18px;">
+      <button class="btn-primary" onclick="downloadCard()">결과 카드 저장하기</button>
+      <button class="btn-secondary" onclick="shareTest()">테스트 링크 공유하기</button>
+      <button class="btn-secondary" onclick="restartTest()">다시 체크하기</button>
+      <div id="save-toast" class="toast"></div>
+    </div>
+
+    <a class="yt-cta" href="https://www.youtube.com/@시뮬연구소" target="_blank" rel="noopener">▶ 유튜브 「시뮬연구소」 채널 보러가기</a>
+  </section>
+
+  <div class="footer-note">시뮬연구소 · 내 이빨 지금 치과 GO?</div>
+</div>
+
+<script>
+function toothSvg(bg, stroke, accent) {
+  return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="${bg}" stroke="${stroke}" stroke-width="2"/>
+    <path d="M22 20C18 20 15 24 16 29C17 34 19 37 20 43C20.6 46.5 22.8 48 24.5 48C26.5 48 27.5 41 32 41C36.5 41 37.5 48 39.5 48C41.2 48 43.4 46.5 44 43C45 37 47 34 48 29C49 24 46 20 42 20C38 20 35.5 22 32 22C28.5 22 26 20 22 20Z" fill="#F2F7FF" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="46" cy="18" r="5" fill="${accent}"/>
+  </svg>`;
+}
+
+const QUESTIONS = [
+  {
+    q: "차가운 아이스 아메리카노를 마실 때 내 이빨은?",
+    opts: [
+      { t: "전혀 안 시림! 얼음도 와작와작 씹는다", p: 0 },
+      { t: "아주 가끔 한 번씩 살짝 찌릿하고 금방 괜찮음", p: 1 },
+      { t: "찬물 닿으면 ‘어우 시려’ 소리 나오고 2~3초 감", p: 2 },
+      { t: "차가운 건 아예 피하고, 뜨거운 국물에도 욱신거림", p: 4 }
+    ]
+  },
+  {
+    q: "딱딱하거나 질긴 음식(오징어·견과류) 씹을 때 느낌은?",
+    opts: [
+      { t: "양쪽 다 아무 느낌 없이 시원하게 씹힌다", p: 0 },
+      { t: "무의식적으로 한쪽으로만 더 많이 씹는 편", p: 1 },
+      { t: "특정 어금니에 힘 주면 살짝 찌릿할 때가 있음", p: 3 },
+      { t: "씹을 때마다 찌릿해서 그쪽으론 못 씹음", p: 4 }
+    ]
+  },
+  {
+    q: "양치할 때 거품이나 잇몸 상태를 보면?",
+    opts: [
+      { t: "잇몸 선홍빛이고 피 난 적 거의 없음", p: 0 },
+      { t: "피곤한 날만 살짝 붓거나 피 조금 비침", p: 1 },
+      { t: "양치할 때마다 피가 묻어 나오고 칫솔질 조심스러움", p: 2 },
+      { t: "잇몸이 툭 튀어나온 느낌이나 고름·이상한 맛 남", p: 4 }
+    ]
+  },
+  {
+    q: "거울로 치아 씹는 면이나 사이를 자세히 본다면?",
+    opts: [
+      { t: "깨끗하고 까만 점이나 깨진 곳 안 보임", p: 0 },
+      { t: "어금니 홈에 옅은 갈색 줄이나 착색이 보임", p: 1 },
+      { t: "까만 점(또는 하얗게 분필처럼 변한 곳)이 보임", p: 2 },
+      { t: "치아가 살짝 깨졌거나 예전에 떼운 게 들뜬 느낌", p: 3 }
+    ]
+  },
+  {
+    q: "마지막으로 치과에서 스케일링·검진 받은 지 얼마나 됐나요?",
+    opts: [
+      { t: "6개월 이내! 최근에 갔다 왔다", p: 0 },
+      { t: "1년 전쯤? 올해 아직 안 간 듯", p: 1 },
+      { t: "2~3년은 넘은 것 같은데 기억 안 남", p: 2 },
+      { t: "치과 간 지 3년 이상… 무서워서 계속 미루는 중", p: 3 }
+    ]
+  },
+  {
+    q: "혹시 자고 일어났을 때 턱이 뻐근하거나 이갈이 얘기를 듣나요?",
+    opts: [
+      { t: "전혀! 자고 일어나면 개운함", p: 0 },
+      { t: "스트레스 받으면 어금니 꽉 무는 버릇은 있음", p: 1 },
+      { t: "아침에 턱이 묵직하거나 어금니가 납작해진 느낌", p: 2 },
+      { t: "가만히 있어도 밤에 치아가 지끈거리며 깬 적 있음", p: 4 }
+    ]
+  }
+];
+
+const TYPES = [
+  {
+    max: 2,
+    key: "shield",
+    color: "#4CE0B3",
+    code: "TYPE 01 · IRON SHIELD",
+    title: "철벽 관리왕형",
+    sub: "치과의사가 제일 좋아할 모범 이빨!",
+    desc: "현재 특별한 이상 신호 없이 아주 건강한 상태예요. 겉도 깨끗하고 찬물·씹는 힘에도 여유가 넘칩니다.",
+    tip: "지금 루틴 그대로 유지하시면서 연 1회 무료 스케일링만 놓치지 마세요!",
+    svg: toothSvg("#0E2A26", "#4CE0B3", "#4CE0B3")
+  },
+  {
+    max: 5,
+    key: "pass",
+    color: "#5CC6FF",
+    code: "TYPE 02 · SMILE PASS",
+    title: "스마일 패스형",
+    sub: "아직은 괜찮지만 방심은 금물!",
+    desc: "당장 큰 문제가 보이진 않지만 피곤할 때 잇몸이 살짝 붓거나 착색이 쌓이기 시작한 단계예요.",
+    tip: "치실이나 구강세정기만 하나 추가해도 올해 치과비 엄청 아낄 수 있어요.",
+    svg: toothSvg("#0F2438", "#5CC6FF", "#5CC6FF")
+  },
+  {
+    max: 9,
+    key: "whenever",
+    color: "#FFC65C",
+    code: "TYPE 03 · WHENEVER GO",
+    title: "생각나면 치과 GO형",
+    sub: "슬슬 점 하나씩 생길 타이밍!",
+    desc: "지금 당장 아프진 않아도, 초기 충치(법랑질)나 치석이 조용히 자리 잡기 딱 좋은 시기예요. 이 단계는 아예 안 아프고 비용도 적게 듭니다.",
+    tip: "이번 달 안에 스케일링 겸 검진 한 번만 받으면 레진·간단 처치로 끝날 확률이 높아요!",
+    svg: toothSvg("#2B2310", "#FFC65C", "#FFC65C")
+  },
+  {
+    max: 14,
+    key: "thisweek",
+    color: "#FF8A3D",
+    code: "TYPE 04 · THIS WEEK GO",
+    title: "이번 주 치과 GO형",
+    sub: "참으면 크라운·신경치료로 커집니다!",
+    desc: "시림이나 씹을 때 찌릿한 신호가 이미 상아질 근처까지 내려왔을 가능성이 있어요. 하루 이틀 미루다 갑자기 밤에 욱신거릴 수 있는 구간!",
+    tip: "더 큰 돈 들기 전에 이번 주 안에 꼭 치과 예약 잡으시는 걸 추천해요.",
+    svg: toothSvg("#2F1B10", "#FF8A3D", "#FF8A3D")
+  },
+  {
+    max: 99,
+    key: "today",
+    color: "#FF4D5A",
+    code: "TYPE 05 · TODAY GO!",
+    title: "당장 오늘 치과 GO형",
+    sub: "치아가 SOS 신호 보내는 중 🚨",
+    desc: "신경(치수) 염증, 치아 미세 크랙, 또는 깊은 잇몸 염증 신호가 여러 개 겹쳐 있어요. 진통제로 버틸수록 치료 범위와 비용이 커집니다.",
+    tip: "무섭더라도 오늘 바로 가까운 치과 검색해서 사진(엑스레이)부터 찍어보세요!",
+    svg: toothSvg("#311219", "#FF4D5A", "#FF4D5A")
+  }
+];
+
+let idx = 0;
+let picks = [];
+
+function show(id) {
+  ["view-intro", "view-quiz", "view-result"].forEach(v => {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+}
+
+function startTest() {
+  idx = 0; picks = [];
+  renderQ();
+  show("view-quiz");
+}
+
+function renderQ() {
+  const item = QUESTIONS[idx];
+  const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+  document.getElementById("q-step").textContent = `Q${idx + 1} / ${QUESTIONS.length}`;
+  document.getElementById("q-pct").textContent = `${pct}%`;
+  document.getElementById("q-bar").style.width = `${pct}%`;
+  document.getElementById("q-title").textContent = item.q;
+  document.getElementById("btn-prev").classList.toggle("hidden", idx === 0);
+
+  const box = document.getElementById("q-options");
+  box.innerHTML = "";
+  item.opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = o.t;
+    b.onclick = () => {
+      picks[idx] = o.p;
+      if (idx + 1 < QUESTIONS.length) { idx++; renderQ(); }
+      else finish();
+    };
+    box.appendChild(b);
+  });
+}
+
+function prevQuestion() {
+  if (idx > 0) { idx--; renderQ(); }
+}
+
+function finish() {
+  const total = picks.reduce((a, b) => a + b, 0);
+  const res = TYPES.find(t => total <= t.max) || TYPES[TYPES.length - 1];
+  window.__currentDentalRes = res;
+  try { localStorage.setItem("last_dental_type", res.title); } catch (e) {}
+
+  document.getElementById("r-svg").innerHTML = res.svg;
+  const codeEl = document.getElementById("r-code");
+  codeEl.textContent = res.code;
+  codeEl.style.color = res.color;
+  document.getElementById("r-title").textContent = res.title;
+  document.getElementById("r-sub").textContent = res.sub;
+  document.getElementById("r-desc").textContent = res.desc;
+  document.getElementById("r-tip").textContent = res.tip;
+  document.getElementById("save-toast").textContent = "";
+  show("view-result");
+
+  if (typeof gtag === 'function') {
+    gtag('event', 'dental_check_result', { dental_type: res.key });
+  }
+}
+
+function restartTest() { startTest(); }
+
+const SHARE_URL = "https://kdk456.github.io/my-project2/dental-check/";
+
+async function shareTest() {
+  const r = window.__currentDentalRes || TYPES[0];
+  const shareText = `내 이빨, 지금 치과 GO? 🦷 나는 「${r.title}」\n너도 1분 만에 치아 MBTI 해봐!`;
+  const box = document.getElementById("save-toast");
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "내 이빨, 지금 치과 GO? 🦷 (1분 치아 MBTI)", text: shareText, url: SHARE_URL });
+      box.textContent = "공유 창을 열었어요!";
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+
+  const copyText = `${shareText}\n${SHARE_URL}`;
+  try {
+    await navigator.clipboard.writeText(copyText);
+    box.textContent = "링크가 복사됐어요! 카톡에 붙여넣기 하세요";
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = copyText;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); box.textContent = "링크가 복사됐어요! 카톡에 붙여넣기 하세요"; }
+    catch (err) { box.textContent = SHARE_URL; }
+    document.body.removeChild(ta);
+  }
+}
+
+function downloadCard() {
+  const res = window.__currentDentalRes || TYPES[0];
+  const c = document.createElement("canvas");
+  c.width = 900; c.height = 1040;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#0B1220";
+  ctx.fillRect(0, 0, 900, 1040);
+  ctx.strokeStyle = "rgba(92,198,255,0.28)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(36, 36, 828, 968);
+
+  ctx.fillStyle = "#5CC6FF";
+  ctx.font = "bold 26px sans-serif";
+  ctx.fillText("시뮬연구소 · 내 이빨 지금 치과 GO?", 72, 108);
+
+  ctx.fillStyle = res.color;
+  ctx.font = "bold 24px sans-serif";
+  ctx.fillText(res.code, 72, 210);
+
+  ctx.fillStyle = "#F2F7FF";
+  ctx.font = "bold 52px sans-serif";
+  ctx.fillText(res.title, 72, 280);
+
+  ctx.fillStyle = "#93A7C6";
+  ctx.font = "28px sans-serif";
+  ctx.fillText(res.sub, 72, 332);
+
+  ctx.fillStyle = "#121D31";
+  ctx.fillRect(72, 390, 756, 390);
+
+  ctx.fillStyle = "#EAEFF8";
+  ctx.font = "28px sans-serif";
+  wrapText(ctx, res.desc, 104, 460, 692, 44);
+
+  ctx.fillStyle = res.color;
+  ctx.font = "bold 24px sans-serif";
+  ctx.fillText("한 줄 처방", 104, 650);
+  ctx.fillStyle = "#F2F7FF";
+  ctx.font = "26px sans-serif";
+  wrapText(ctx, res.tip, 104, 700, 692, 40);
+
+  ctx.fillStyle = "#93A7C6";
+  ctx.font = "22px sans-serif";
+  ctx.fillText("유튜브 @시뮬연구소", 72, 945);
+
+  const a = document.createElement("a");
+  a.href = c.toDataURL("image/png");
+  a.download = `dental-check-${res.key}.png`;
+  a.click();
+  document.getElementById("save-toast").textContent = "결과 카드를 저장했어요!";
+}
+
+function wrapText(ctx, text, x, y, maxW, lineH) {
+  let line = "";
+  for (let i = 0; i < text.length; i++) {
+    const test = line + text[i];
+    if (ctx.measureText(test).width > maxW && i > 0) {
+      ctx.fillText(line, x, y);
+      line = text[i];
+      y += lineH;
+    } else { line = test; }
+  }
+  ctx.fillText(line, x, y);
+}
+
+try {
+  const prev = localStorage.getItem("last_dental_type");
+  if (prev) document.getElementById("last-note").textContent = `지난번 결과: ${prev}`;
+} catch (e) {}
+</script>
+</body>
+</html>
