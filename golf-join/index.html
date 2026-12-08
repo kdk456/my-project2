@@ -211,7 +211,7 @@ h2{margin:7px 0 0;font-size:23px;font-weight:800;line-height:1.3;letter-spacing:
 .summary .sum-text::selection{background:var(--gold-soft)}
 .reset{align-self:center;margin-top:4px;padding:8px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
-/* ── 복사 완료 토스트 ─────────────────────── */
+/* 복사 완료 토스트 (웹 전용) */
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;gap:4px;width:min(92vw,420px);padding:11px 14px 12px;border:1px solid rgba(212,175,55,.55);border-radius:13px;background:linear-gradient(160deg,#17452F,#0D281E);color:#F4EEDC;box-shadow:0 18px 34px -18px rgba(0,0,0,.9);opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast-t{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;letter-spacing:-.01em}
@@ -519,7 +519,7 @@ gtag('config', 'G-DSTPPN9GHX');
           <svg class="ico"><use href="#i-down"/></svg>뱃지 카드 이미지로 저장
         </button>
       </div>
-      <p class="hint" id="applyHint" style="text-align:center">버튼을 누르면 내 선택 요약이 복사되고 오픈채팅방이 열려요.<br>붙여넣은 뒤 스마트스코어 캡처를 보내 주세요.</p>
+      <p class="hint" id="applyHint" style="text-align:center">버튼을 누르면 내 선택 내용이 복사되고 오픈채팅방이 열려요.<br>붙여넣은 뒤 스마트스코어 캡처를 보내 주세요.</p>
       <p class="hint" style="text-align:center">저장한 카드는 스레드·당근에 올리기 좋아요.</p>
       <button class="reset" type="button" id="resetBtn">입력 지우고 처음부터</button>
     </section>
@@ -743,7 +743,7 @@ gtag('config', 'G-DSTPPN9GHX');
   }
 
   function copyText(text){
-    if (navigator.clipboard && navigator.clipboard.writeText){
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
       return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
     }
     return legacyCopy(text);
@@ -1069,11 +1069,6 @@ gtag('config', 'G-DSTPPN9GHX');
   $('#saveCard').addEventListener('click', exportCard);
 
   function init(){
-    var canCopy = !!(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext);
-    var ah = $('#applyHint');
-    if (ah && !canCopy){
-      ah.innerHTML = '아래 내용을 길게 눌러 복사한 뒤, 버튼으로 오픈채팅방에 들어가 붙여넣어 주세요.<br>스마트스코어 캡처도 같이 보내 주세요.';
-    }
     if (MANNERS.every(function(m){ return ls.get(m.key) === null; })){
       MANNERS.filter(function(m){ return m.def; }).forEach(function(m){ ls.set(m.key, m.label); });
     }
