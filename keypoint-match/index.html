@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10130F" media="(prefers-color-scheme: dark)">
+<title>키포인트 매칭 · 같은 직종, 딱 맞는 공통점</title>
+<meta name="description" content="가입 전 100% 신분 검증(즉석 손글씨 셀카 + 직장 증빙, 확인 즉시 삭제) · 남녀 성비 1:1 순차 매칭. 30초 원탭으로 내 매칭 카드를 만들고 카톡 1:1 오픈채팅에서 인증하세요.">
+<link rel="canonical" href="https://kdk456.github.io/my-project2/keypoint-match/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="키포인트 매칭">
+<meta property="og:title" content="키포인트 매칭 · 같은 직종, 딱 맞는 공통점">
+<meta property="og:description" content="입장 전 100% 검증 · 남녀 1:1 매칭. 성별 사칭·사진 도용은 입장 심사에서 걸러요.">
+<meta property="og:url" content="https://kdk456.github.io/my-project2/keypoint-match/">
+<meta property="og:image" content="https://kdk456.github.io/my-project2/keypoint-match/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="키포인트 매칭 · 같은 직종, 딱 맞는 공통점">
+<meta name="twitter:description" content="입장 전 100% 검증 · 남녀 1:1 매칭. 성별 사칭·사진 도용은 입장 심사에서 걸러요.">
+<meta name="twitter:image" content="https://kdk456.github.io/my-project2/keypoint-match/og-image.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #F7F2E6;
+    --paper-2: #EDE4D2;
+    --card: #FFFDF7;
+    --field: rgba(23, 26, 20, 0.045);
+    --ink: #171A14;
+    --ink-2: #454A3F;
+    --muted: #7C7767;
+    --line: rgba(23, 26, 20, 0.12);
+    --line-2: rgba(23, 26, 20, 0.24);
+    --pine: #19382D;
+    --on-pine: #F6F1E2;
+    --brass: #8A6624;
+    --brass-soft: rgba(138, 102, 36, 0.13);
+    --clay: #A6462F;
+    --glow: rgba(138, 102, 36, 0.10);
+    --serif: 'Hahmlet', 'Nanum Myeongjo', serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --num: 'Bodoni Moda', 'Hahmlet', serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10130F;
+      --paper-2: #0A0C09;
+      --card: #181C17;
+      --field: rgba(242, 237, 224, 0.06);
+      --ink: #F2EDE0;
+      --ink-2: #CBC6B5;
+      --muted: #979281;
+      --line: rgba(242, 237, 224, 0.12);
+      --line-2: rgba(242, 237, 224, 0.24);
+      --pine: #9DC7AF;
+      --on-pine: #0E1712;
+      --brass: #D2B071;
+      --brass-soft: rgba(210, 176, 113, 0.14);
+      --clay: #E88F73;
+      --glow: rgba(210, 176, 113, 0.08);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(140% 70% at 50% -14%, var(--glow), transparent 62%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 10px; }
+  ::selection { background: var(--brass-soft); }
+
+  /* ── 화면 ── */
+  .screen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 18px 22px calc(20px + env(safe-area-inset-bottom));
+    animation: rise 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .screen[hidden] { display: none; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+
+  /* ── 히어로 ── */
+  .hero { justify-content: space-between; gap: 18px; padding-top: 26px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    align-self: flex-start;
+    padding: 7px 13px;
+    border: 1px solid rgba(138, 102, 36, 0.32);
+    border-radius: 999px;
+    background: var(--brass-soft);
+    color: var(--brass);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .hero-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 0; }
+  .mark { width: 46px; height: 46px; color: var(--pine); margin-bottom: 24px; }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(29px, 8.4vw, 38px);
+    line-height: 1.32; letter-spacing: -0.045em;
+    word-break: keep-all;
+  }
+  .hero h1 .hl {
+    color: var(--pine);
+    background: linear-gradient(transparent 62%, var(--brass-soft) 62%);
+  }
+  .hero .sub {
+    margin: 15px 0 0;
+    font-size: 15px; line-height: 1.6; letter-spacing: -0.015em;
+    color: var(--ink-2); word-break: keep-all;
+  }
+  .sample {
+    display: inline-block; align-self: flex-start;
+    margin: 22px 0 0;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: var(--field);
+    color: var(--muted);
+    font-size: 12px; font-weight: 600; line-height: 1.55; letter-spacing: -0.01em;
+  }
+  .sample b { color: var(--brass); font-weight: 800; }
+  .hero-foot { flex: none; padding-top: 4px; }
+
+  /* ── 버튼 ── */
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 58px; padding: 17px 20px;
+    border-radius: 16px;
+    background: var(--pine); color: var(--on-pine);
+    font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em;
+    text-align: center;
+    transition: transform 0.12s ease, opacity 0.18s ease, background 0.2s ease;
+  }
+  .cta:active { transform: translateY(1px) scale(0.995); }
+  .cta[disabled] { opacity: 0.3; pointer-events: none; }
+  .cta.ghost {
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--line-2);
+  }
+  .cta.pending { border-style: dashed; color: var(--ink-2); }
+  .cta .arw { font-size: 15px; opacity: 0.75; }
+
+  /* ── 퀴즈 헤더 ── */
+  .qhead { flex: none; display: flex; align-items: center; gap: 12px; height: 40px; }
+  .back {
+    display: grid; place-items: center;
+    width: 38px; height: 38px; margin-left: -9px;
+    border-radius: 50%; color: var(--ink-2);
+  }
+  .back svg { width: 20px; height: 20px; }
+  .back:active { background: var(--field); }
+  .pbar { display: flex; flex: 1; gap: 5px; }
+  .pbar i { flex: 1; height: 3px; border-radius: 2px; background: var(--line-2); transition: background 0.28s ease; }
+  .pbar i.on { background: var(--pine); }
+
+  /* ── 질문 본문 ── */
+  .qbody { flex: 1; display: flex; flex-direction: column; padding: 12px 0; }
+  .qbody::before, .qbody::after { content: ''; margin-top: auto; margin-bottom: auto; }
+  .qtag {
+    margin: 0 0 9px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--brass);
+  }
+  .qbody h2, .rbody h2 {
+    margin: 0;
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(23px, 6.3vw, 28px);
+    line-height: 1.36; letter-spacing: -0.045em;
+    word-break: keep-all;
+  }
+  .qbody h2 { margin-bottom: 24px; }
+
+  .field + .field { margin-top: 20px; }
+  .flabel {
+    margin: 0 0 9px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+  .qhint {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: -14px 0 18px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+  }
+  .qhint .cnt { font-family: var(--num); font-size: 12px; letter-spacing: 0.06em; color: var(--brass); }
+  .qhint.warn, .qhint.warn .cnt { color: var(--clay); }
+
+  /* ── 칩 ── */
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .chip {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 10px;
+    border: 1px solid var(--line-2); border-radius: 14px;
+    background: var(--card); color: var(--ink-2);
+    font-size: 14.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em;
+    text-align: center; word-break: keep-all;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  }
+  .chip:active { transform: scale(0.985); }
+  .chip.on { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
+  .chip.big { min-height: 66px; font-size: 17px; border-radius: 16px; }
+  .row4 .chip { min-height: 46px; padding: 10px 2px; border-radius: 12px; font-size: 13px; }
+  .row2.jobs .chip { min-height: 58px; font-size: 14px; padding: 11px 8px; }
+  .row2.styles .chip { min-height: 54px; font-size: 14px; }
+
+  /* ── 입력 ── */
+  .select {
+    width: 100%; min-height: 54px;
+    padding: 11px 44px 11px 16px;
+    border: 1px solid var(--line-2); border-radius: 14px;
+    background-color: var(--card); color: var(--ink);
+    font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: -0.02em;
+    -webkit-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%237C7767' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+  }
+  .select:focus { outline: none; border-color: var(--brass); }
+  @media (prefers-color-scheme: dark) {
+    .select {
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23979281' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+  }
+  .textline {
+    width: 100%; min-height: 54px; margin-top: 11px;
+    padding: 13px 16px;
+    border: 1px solid var(--line-2); border-radius: 14px;
+    background: var(--card); color: var(--ink);
+    font-family: inherit; font-size: 16px; letter-spacing: -0.01em;
+  }
+  .textline::placeholder { color: var(--muted); opacity: 0.8; }
+  .textline:focus { outline: none; border-color: var(--brass); }
+
+  .notice {
+    margin: 0;
+    padding: 16px 17px;
+    border-left: 2px solid var(--brass);
+    border-radius: 0 12px 12px 0;
+    background: var(--field);
+    font-size: 14.5px; line-height: 1.65; letter-spacing: -0.015em;
+    color: var(--ink-2); word-break: keep-all;
+  }
+
+  .qfoot { flex: none; padding-top: 16px; }
+  .micro {
+    margin: 10px 0 0;
+    font-size: 12px; font-weight: 600; line-height: 1.5;
+    color: var(--muted); text-align: center; word-break: keep-all;
+  }
+  .micro.warn { color: var(--clay); }
+
+  /* ── 결과 ── */
+  .rbody { flex: 1; padding: 6px 0 0; }
+  .rbody h2 { margin-bottom: 16px; }
+  .rcard {
+    position: relative; overflow: hidden;
+    padding: 18px 18px 14px;
+    border: 1px solid var(--line-2); border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 20px 38px -30px rgba(23, 26, 20, 0.55);
+  }
+  .rcard::before {
+    content: ''; position: absolute; left: 18px; right: 18px; top: 0;
+    height: 3px; border-radius: 0 0 3px 3px; background: var(--pine);
+  }
+  .rcard-h {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .rcard-h span { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--muted); }
+  .rcard-h b { font-family: var(--num); font-size: 14px; font-weight: 400; letter-spacing: 0.1em; color: var(--brass); }
+  .rsum { margin: 6px 0 0; padding: 0; }
+  .rsum div {
+    display: grid; grid-template-columns: 52px 1fr; gap: 10px;
+    padding: 8px 0; border-top: 1px solid var(--line);
+  }
+  .rsum div:first-child { border-top: 0; }
+  .rsum dt { padding-top: 1px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+  .rsum dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.015em; word-break: keep-all; }
+
+  .rhint {
+    margin: 16px 0 8px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted); word-break: keep-all;
+  }
+  .rtext {
+    display: block; width: 100%; min-height: 150px;
+    margin-top: 8px;
+    padding: 13px 14px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--field); color: var(--ink-2);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6; letter-spacing: -0.01em;
+    resize: none;
+    -webkit-user-select: text; user-select: text;
+  }
+  .rtext:focus { outline: none; border-color: var(--brass); }
+  .racts { display: grid; gap: 9px; margin-top: 14px; }
+  .linkbtn {
+    justify-self: center;
+    padding: 8px 12px;
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    text-decoration: underline; text-underline-offset: 3px;
+    text-decoration-color: var(--line-2);
+  }
+
+  /* ── 안심 안내 ── */
+  .trust { display: flex; flex-wrap: wrap; gap: 6px; margin: 15px 0 0; }
+  .trust span {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px;
+    border: 1px solid var(--line-2); border-radius: 999px;
+    background: var(--card); color: var(--ink-2);
+    font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .trust span::before {
+    content: ''; flex: none;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--brass);
+  }
+
+  .safety {
+    margin: 0;
+    border: 1px solid var(--line-2); border-radius: 18px;
+    background: var(--card); overflow: hidden;
+    box-shadow: 0 18px 34px -32px rgba(23, 26, 20, 0.6);
+  }
+  .safety-h {
+    margin: 0; padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--brass-soft); color: var(--brass);
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .safety ol { margin: 0; padding: 2px 16px 6px; list-style: none; counter-reset: safe; }
+  .safety li {
+    position: relative;
+    padding: 11px 0 11px 27px;
+    counter-increment: safe;
+    font-size: 13.5px; line-height: 1.55; letter-spacing: -0.015em;
+    color: var(--ink-2); word-break: keep-all;
+  }
+  .safety li + li { border-top: 1px solid var(--line); }
+  .safety li::before {
+    content: counter(safe);
+    position: absolute; left: 0; top: 12px;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--pine); color: var(--on-pine);
+    font-family: var(--num); font-size: 10.5px; line-height: 1;
+  }
+  .safety b {
+    display: block; margin-bottom: 2px;
+    color: var(--ink); font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .safety em { font-style: normal; color: var(--brass); font-weight: 700; }
+
+  /* ── 넓은 화면 ── */
+  @media (min-width: 680px) {
+    body { background: radial-gradient(120% 60% at 50% -10%, var(--glow), transparent 60%), var(--paper-2); }
+    .screen {
+      min-height: 0;
+      height: min(880px, calc(100dvh - 40px));
+      margin: 20px auto;
+      padding: 22px 28px calc(22px + env(safe-area-inset-bottom));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: radial-gradient(140% 70% at 50% -14%, var(--glow), transparent 62%), var(--paper);
+      box-shadow: 0 34px 70px -48px rgba(10, 12, 9, 0.6);
+      overflow-y: auto;
+    }
+  }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SMHP096VSM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-SMHP096VSM');
+window.kmTrack = function (name, params) { gtag('event', name, params || {}); };
+</script>
+</head>
+<body>
+
+<!-- ══════════ 0 · 히어로 ══════════ -->
+<section class="screen hero" data-screen="0">
+  <span class="badge">💘 1기 10명 한정 무료</span>
+
+  <div class="hero-mid">
+    <svg class="mark" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+      <circle cx="18" cy="23" r="11.5" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="28" cy="23" r="11.5" stroke="currentColor" stroke-width="1.6" opacity="0.45"/>
+      <circle cx="23" cy="23" r="2.1" fill="currentColor"/>
+    </svg>
+    <h1>같은 직종,<br><span class="hl">딱 맞는 공통점</span> 매칭</h1>
+    <p class="sub">30초만 톡톡 누르면 딱 맞는 분과 연결해 드려요</p>
+    <p class="trust">
+      <span>가입 전 100% 신분 검증</span>
+      <span>남녀 1:1 순차 매칭</span>
+      <span>인증 사진 확인 즉시 삭제</span>
+    </p>
+    <p class="sample">예) 치과계 · 새벽 헬스 · 비흡연 <b>→ 91% 일치</b></p>
+  </div>
+
+  <div class="hero-foot">
+    <button class="cta" type="button" data-next="1">시작하기 <span class="arw" aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<!-- ══════════ 1 · 기본 ══════════ -->
+<section class="screen q" data-screen="1" hidden>
+  <header class="qhead">
+    <button class="back" type="button" data-back aria-label="뒤로 가기">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="qbody">
+    <p class="qtag">01 · 기본</p>
+    <h2>먼저, 기본만요</h2>
+
+    <div class="field">
+      <p class="flabel">성별</p>
+      <div class="row2" data-group="gender" role="group" aria-label="성별">
+        <button class="chip big" type="button" data-val="남" aria-pressed="false">남</button>
+        <button class="chip big" type="button" data-val="여" aria-pressed="false">여</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <p class="flabel">출생연도</p>
+      <select class="select" id="birth" aria-label="출생연도">
+        <option value="">선택</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <p class="flabel">활동 지역</p>
+      <div class="row4" data-group="area" role="group" aria-label="활동 지역">
+        <button class="chip" type="button" data-val="서울" aria-pressed="false">서울</button>
+        <button class="chip" type="button" data-val="수도권" aria-pressed="false">수도권</button>
+        <button class="chip" type="button" data-val="제주" aria-pressed="false">제주</button>
+        <button class="chip" type="button" data-val="기타" aria-pressed="false">기타</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="qfoot">
+    <button class="cta" type="button" data-next="2" disabled>다음</button>
+  </footer>
+</section>
+
+<!-- ══════════ 2 · 직종 ══════════ -->
+<section class="screen q" data-screen="2" hidden>
+  <header class="qhead">
+    <button class="back" type="button" data-back aria-label="뒤로 가기">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="qbody">
+    <p class="qtag">02 · 직종</p>
+    <h2>어떤 일을 하세요?</h2>
+
+    <div class="row2 jobs" data-group="job" role="group" aria-label="직종">
+      <button class="chip" type="button" data-val="의사/치과/한의사" aria-pressed="false">의사/치과/한의사</button>
+      <button class="chip" type="button" data-val="약사/간호/의료기사" aria-pressed="false">약사/간호/의료기사</button>
+      <button class="chip" type="button" data-val="법조/회계/전문직" aria-pressed="false">법조/회계/전문직</button>
+      <button class="chip" type="button" data-val="IT/대기업" aria-pressed="false">IT/대기업</button>
+      <button class="chip" type="button" data-val="사업/자영업" aria-pressed="false">사업/자영업</button>
+      <button class="chip" type="button" data-val="기타" aria-pressed="false">기타</button>
+    </div>
+  </div>
+
+  <footer class="qfoot"></footer>
+</section>
+
+<!-- ══════════ 3 · 스타일 ══════════ -->
+<section class="screen q" data-screen="3" hidden>
+  <header class="qhead">
+    <button class="back" type="button" data-back aria-label="뒤로 가기">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="qbody">
+    <p class="qtag">03 · 스타일</p>
+    <h2>내 스타일은?</h2>
+    <p class="qhint"><span id="styleHint">최대 3개까지</span><span class="cnt" id="styleCount">0 / 3</span></p>
+
+    <div class="row2 styles" data-group="styles" role="group" aria-label="내 스타일">
+      <button class="chip" type="button" data-val="새벽 기상" aria-pressed="false">새벽 기상</button>
+      <button class="chip" type="button" data-val="헬스/운동" aria-pressed="false">헬스/운동</button>
+      <button class="chip" type="button" data-val="비흡연" aria-pressed="false">비흡연</button>
+      <button class="chip" type="button" data-val="술 적당히" aria-pressed="false">술 적당히</button>
+      <button class="chip" type="button" data-val="강아지/고양이" aria-pressed="false">강아지/고양이</button>
+      <button class="chip" type="button" data-val="집돌이/집순이" aria-pressed="false">집돌이/집순이</button>
+      <button class="chip" type="button" data-val="여행파" aria-pressed="false">여행파</button>
+      <button class="chip" type="button" data-val="재테크 관심" aria-pressed="false">재테크 관심</button>
+    </div>
+  </div>
+
+  <footer class="qfoot">
+    <button class="cta" type="button" data-next="4" disabled>다음</button>
+  </footer>
+</section>
+
+<!-- ══════════ 4 · 우선순위 ══════════ -->
+<section class="screen q" data-screen="4" hidden>
+  <header class="qhead">
+    <button class="back" type="button" data-back aria-label="뒤로 가기">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="qbody">
+    <p class="qtag">04 · 우선순위</p>
+    <h2>이것만은 꼭!</h2>
+    <p class="qhint"><span>하나만 골라도 좋아요</span><span class="cnt" id="mustState">선택</span></p>
+
+    <div class="row2" data-group="must" role="group" aria-label="꼭 원하는 점">
+      <button class="chip" type="button" data-val="같은 직종" aria-pressed="false">같은 직종</button>
+      <button class="chip" type="button" data-val="비슷한 나이" aria-pressed="false">비슷한 나이</button>
+      <button class="chip" type="button" data-val="운동 습관" aria-pressed="false">운동 습관</button>
+      <button class="chip" type="button" data-val="동네 가까운 분" aria-pressed="false">동네 가까운 분</button>
+    </div>
+
+    <input class="textline" type="text" id="mustText" maxlength="40" placeholder="한 줄로 직접 쓰기 (선택)" aria-label="직접 쓰기">
+  </div>
+
+  <footer class="qfoot">
+    <button class="cta" type="button" data-next="5">다음</button>
+  </footer>
+</section>
+
+<!-- ══════════ 5 · 인증 ══════════ -->
+<section class="screen q" data-screen="5" hidden>
+  <header class="qhead">
+    <button class="back" type="button" data-back aria-label="뒤로 가기">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="qbody">
+    <p class="qtag">05 · 인증</p>
+    <h2>마지막 한 단계</h2>
+
+    <div class="safety">
+      <p class="safety-h">이 세 가지만 지켜서 모셔요</p>
+      <ol>
+        <li><b>입장 심사 · 가입 전 100% 검증</b>즉석 손글씨 셀카(오늘 날짜 + 이름)와 직장 명함·증빙 1장을 확인해요. 성별 사칭·사진 도용은 여기서 걸러져요.</li>
+        <li><b>확인 즉시 사진 삭제</b>인증 사진은 확인하는 그 자리에서 바로 지워요. <em>저장하지 않습니다.</em></li>
+        <li><b>남녀 성비 1:1 매칭</b>성비가 깨지지 않게 순차로 매칭해요. 내 차례가 되면 1:1로 알려드려요.</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer class="qfoot">
+    <button class="cta" type="button" id="makeBtn">내 매칭 카드 만들기</button>
+    <p class="micro">카드는 이 기기 안에서만 만들어져요 · 다음 화면에서 복사해 1:1 오픈채팅에 붙여넣어요</p>
+  </footer>
+</section>
+
+<!-- ══════════ 6 · 결과 ══════════ -->
+<section class="screen result" data-screen="6" hidden>
+  <div class="rbody">
+    <p class="qtag">완료</p>
+    <h2>내 매칭 카드</h2>
+
+    <div class="rcard">
+      <div class="rcard-h">
+        <span>KEYPOINT MATCH · 1기</span>
+        <b id="rno">KM-00000</b>
+      </div>
+      <dl class="rsum" id="rsum"></dl>
+    </div>
+
+    <p class="rhint">카드를 복사한 뒤 1:1 오픈채팅에 붙여넣고, 그 자리에서 손글씨 셀카와 명함 사진으로 인증해 주세요</p>
+    <textarea class="rtext" id="cardText" rows="5" readonly spellcheck="false" aria-label="보낼 카드 내용"></textarea>
+    <p class="micro" id="copyNote">카드를 길게 눌러도 복사할 수 있어요</p>
+
+    <div class="racts">
+      <button class="cta" type="button" id="copyBtn">카드 복사하기</button>
+      <a class="cta ghost" id="openBtn" href="#">1:1 오픈채팅으로 보내기</a>
+      <p class="micro" id="openNote">오픈채팅 링크 연결 전 · 카드를 복사해 카카오톡으로 보내 주세요</p>
+      <button class="linkbtn" type="button" id="againBtn">다시 하기</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ─────────────────────────────────────────────
+     ★ 카카오 1:1 오픈채팅 주소 (여기 한 곳만 바꾸면 됨)
+     방 이름: ❤️‍🔥키포인트 1:1 인증 매칭 신청💕
+     ───────────────────────────────────────────── */
+  var OPENCHAT_URL = 'https://open.kakao.com/o/sgHFaB0i';
+
+  /* GA4 이벤트 훅 (웹 배포본에서만 실제로 전송됩니다) */
+  function track(name, params) {
+    try {
+      if (typeof window.kmTrack === 'function') window.kmTrack(name, params || {});
+    } catch (err) {}
+  }
+
+  var DRAFT_KEY = 'km_flow_v2';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var screens = $$('.screen');
+  var current = 0;
+
+  var S = { gender: '', birth: '', area: '', job: '', styles: [], must: '', note: '' };
+
+  var gGender = $('[data-group="gender"]');
+  var gArea = $('[data-group="area"]');
+  var gJob = $('[data-group="job"]');
+  var gStyle = $('[data-group="styles"]');
+  var gMust = $('[data-group="must"]');
+  var birthSel = $('#birth');
+  var noteInput = $('#mustText');
+  var nextStep1 = $('[data-next="2"]');
+  var nextStep3 = $('[data-next="4"]');
+  var styleHint = $('#styleHint');
+  var styleCount = $('#styleCount');
+  var mustState = $('#mustState');
+
+  /* ── 화면 전환 ── */
+  function go(n) {
+    current = n;
+    screens.forEach(function (s) {
+      var idx = parseInt(s.getAttribute('data-screen'), 10);
+      s.hidden = idx !== n;
+      var bar = s.querySelector('.pbar');
+      if (bar) {
+        var filled = idx >= 6 ? 5 : idx;
+        $$('i', bar).forEach(function (seg, i) {
+          seg.classList.toggle('on', i < filled);
+        });
+      }
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 칩 상태 ── */
+  function oneChip(wrap, value) {
+    if (!wrap) return;
+    $$('.chip', wrap).forEach(function (c) {
+      var on = !!value && c.getAttribute('data-val') === value;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function multiChips(wrap, values) {
+    if (!wrap) return;
+    $$('.chip', wrap).forEach(function (c) {
+      var on = values.indexOf(c.getAttribute('data-val')) !== -1;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ── 화면과 상태 맞추기 ── */
+  function refresh() {
+    nextStep1.disabled = !(S.gender && S.birth && S.area);
+    nextStep3.disabled = S.styles.length === 0;
+    styleCount.textContent = S.styles.length + ' / 3';
+    mustState.textContent = S.must ? '선택됨' : '선택';
+
+    oneChip(gGender, S.gender);
+    oneChip(gArea, S.area);
+    oneChip(gJob, S.job);
+    oneChip(gMust, S.must);
+    multiChips(gStyle, S.styles);
+
+    if (birthSel.value !== (S.birth || '')) birthSel.value = S.birth || '';
+    if (noteInput.value !== (S.note || '')) noteInput.value = S.note || '';
+  }
+
+  /* ── 임시 저장 (이 기기 · 이번 세션에만) ── */
+  function save() {
+    try { window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(S)); } catch (err) {}
+  }
+  function restore() {
+    var raw = null;
+    try { raw = window.sessionStorage.getItem(DRAFT_KEY); } catch (err) { return; }
+    if (!raw) return;
+    var d;
+    try { d = JSON.parse(raw); } catch (err) { return; }
+    if (!d || typeof d !== 'object') return;
+
+    S.gender = typeof d.gender === 'string' ? d.gender : '';
+    S.birth = typeof d.birth === 'string' ? d.birth : '';
+    S.area = typeof d.area === 'string' ? d.area : '';
+    S.job = typeof d.job === 'string' ? d.job : '';
+    S.must = typeof d.must === 'string' ? d.must : '';
+    S.note = typeof d.note === 'string' ? d.note : '';
+    S.styles = Array.isArray(d.styles) ? d.styles.slice(0, 3).filter(function (v) { return typeof v === 'string'; }) : [];
+  }
+
+  /* ── 출생연도 ── */
+  function buildYears() {
+    var thisYear = new Date().getFullYear();
+    for (var y = thisYear - 20; y >= 1970; y--) {
+      var opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = y + '년생';
+      birthSel.appendChild(opt);
+    }
+  }
+
+  /* ── 칩 탭 ── */
+  gGender.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    S.gender = b.getAttribute('data-val');
+    refresh(); save();
+  });
+
+  gArea.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    S.area = b.getAttribute('data-val');
+    refresh(); save();
+  });
+
+  gJob.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    S.job = b.getAttribute('data-val');
+    oneChip(gJob, S.job); save();
+    window.setTimeout(function () {
+      if (current === 2) go(3);
+    }, 250);
+  });
+
+  gStyle.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    var v = b.getAttribute('data-val');
+    var at = S.styles.indexOf(v);
+    if (at >= 0) {
+      S.styles.splice(at, 1);
+    } else if (S.styles.length >= 3) {
+      flashStyleLimit();
+      return;
+    } else {
+      S.styles.push(v);
+    }
+    refresh(); save();
+  });
+
+  gMust.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    var v = b.getAttribute('data-val');
+    S.must = (S.must === v) ? '' : v;
+    refresh(); save();
+  });
+
+  birthSel.addEventListener('change', function () {
+    S.birth = birthSel.value;
+    refresh(); save();
+  });
+
+  noteInput.addEventListener('input', function () {
+    S.note = noteInput.value;
+    save();
+  });
+
+  function flashStyleLimit() {
+    var hint = styleHint.parentNode;
+    styleHint.textContent = '3개까지 고를 수 있어요';
+    hint.classList.add('warn');
+    window.setTimeout(function () {
+      styleHint.textContent = '최대 3개까지';
+      hint.classList.remove('warn');
+    }, 1600);
+  }
+
+  /* ── 이동 버튼 ── */
+  $$('[data-next]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      if (current === 0) track('keypoint_start');
+      go(parseInt(btn.getAttribute('data-next'), 10));
+    });
+  });
+  $$('[data-back]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      go(Math.max(0, current - 1));
+    });
+  });
+
+  /* ── 카드 만들기 ── */
+  function makeCode() {
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var out = '';
+    for (var i = 0; i < 5; i++) {
+      out += abc.charAt(Math.floor(Math.random() * abc.length));
+    }
+    return 'KM-' + out;
+  }
+
+  function buildCard() {
+    var code = makeCode();
+    $('#rno').textContent = code;
+
+    var mustLine = S.must || '';
+    var note = (S.note || '').trim();
+    if (note) mustLine = mustLine ? mustLine + ' / ' + note : note;
+
+    var rows = [
+      ['나이', S.birth + '년생 · ' + S.gender],
+      ['지역', S.area],
+      ['직종', S.job],
+      ['스타일', S.styles.length ? S.styles.join(' · ') : '—'],
+      ['꼭', mustLine || '—']
+    ];
+
+    var dl = $('#rsum');
+    dl.textContent = '';
+    rows.forEach(function (r) {
+      var row = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      row.appendChild(dt);
+      row.appendChild(dd);
+      dl.appendChild(row);
+    });
+
+    var lines = [];
+    lines.push('[키포인트 매칭 · 1기] ' + code);
+    lines.push(S.birth + '년생 · ' + S.gender + ' · ' + S.area + ' · ' + S.job);
+    lines.push('스타일: ' + (S.styles.length ? S.styles.join(' · ') : '—'));
+    lines.push('꼭: ' + (mustLine || '—'));
+
+    $('#cardText').value = lines.join('\n');
+    $('#copyNote').textContent = '카드를 길게 눌러도 복사할 수 있어요';
+    resetCopyLabel();
+  }
+
+  $('#makeBtn').addEventListener('click', function () {
+    buildCard();
+    track('keypoint_apply', {
+      gender: S.gender,
+      birth_year: S.birth,
+      area: S.area,
+      job: S.job,
+      style_count: S.styles.length,
+      must: S.must || 'none'
+    });
+    go(6);
+  });
+
+  /* ── 복사 ── */
+  var copyBtn = $('#copyBtn');
+  var copyLabel = '카드 복사하기';
+
+  function resetCopyLabel() {
+    copyBtn.textContent = copyLabel;
+    copyBtn.classList.remove('is-done');
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  copyBtn.addEventListener('click', function () {
+    var ta = $('#cardText');
+    var text = ta.value;
+    if (!text) return;
+    if (legacyCopy(text)) {
+      copyBtn.textContent = '복사했어요';
+      copyBtn.classList.add('is-done');
+      $('#copyNote').textContent = '오픈채팅에 붙여넣고 인증을 진행해 주세요';
+      track('keypoint_copy');
+      window.setTimeout(resetCopyLabel, 2200);
+    } else {
+      try {
+        ta.focus({ preventScroll: true });
+        ta.setSelectionRange(0, text.length);
+      } catch (err) {}
+      $('#copyNote').textContent = '카드가 선택됐어요 · 길게 눌러 복사해 주세요';
+    }
+  });
+
+  /* ── 오픈채팅 ── */
+  var openBtn = $('#openBtn');
+  var openNote = $('#openNote');
+  var openHref = (OPENCHAT_URL || '').trim();
+  var hasOpenchat = /^https?:\/\//i.test(openHref) && openHref.indexOf('PLACEHOLDER') === -1;
+  if (hasOpenchat) {
+    openBtn.href = openHref;
+    openBtn.target = '_blank';
+    openBtn.rel = 'noopener';
+    openBtn.textContent = '1:1 오픈채팅으로 보내기';
+    openBtn.classList.remove('pending');
+    openNote.hidden = true;
+    openBtn.addEventListener('click', function () {
+      /* 누르는 순간 카드를 함께 복사해 두고 오픈채팅을 연다 (복사를 못 하면 화면에서 길게 눌러 복사) */
+      var text = $('#cardText').value;
+      var copied = text ? legacyCopy(text) : false;
+      track('keypoint_apply', { area: S.area, job: S.job, gender: S.gender, copied: copied });
+      if (!copied) {
+        openNote.hidden = false;
+        openNote.textContent = '카드가 자동 복사되지 않았어요 · 길게 눌러 복사한 뒤 붙여넣어 주세요';
+      }
+    });
+  } else {
+    openBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openNote.classList.add('warn');
+      openNote.textContent = '오픈채팅 링크 연결 전이에요. 카드를 복사해 카카오톡으로 보내주세요';
+      window.setTimeout(function () {
+        openNote.classList.remove('warn');
+        openNote.textContent = '오픈채팅 링크 연결 전 · 카드를 복사해 카카오톡으로 보내 주세요';
+      }, 2400);
+    });
+  }
+
+  /* ── 다시 하기 ── */
+  $('#againBtn').addEventListener('click', function () {
+    S = { gender: '', birth: '', area: '', job: '', styles: [], must: '', note: '' };
+    try { window.sessionStorage.removeItem(DRAFT_KEY); } catch (err) {}
+    refresh();
+    go(1);
+  });
+
+  /* ── 시작 ── */
+  buildYears();
+  restore();
+  refresh();
+  go(0);
+})();
+</script>
+</body>
+</html>
