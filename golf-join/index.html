@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>수도권 인증 골프 조인</title>
+<meta name="description" content="수도권 골프 조인, 4단계 인증 패스로 안전하게. 권역·평균 타수·직업군·노쇼 보증까지 인증된 골퍼끼리만 조인합니다.">
+<meta name="theme-color" content="#0D281E">
+<link rel="canonical" href="https://kdk456.github.io/my-project2/golf-join/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="수도권 인증 골프 조인">
+<meta property="og:title" content="수도권 인증 골프 조인 · 4단계 인증 패스">
+<meta property="og:description" content="타수 인증 · 직업군 확인 · 노쇼 보증까지. 인증된 수도권 골퍼끼리만 조인합니다.">
+<meta property="og:url" content="https://kdk456.github.io/my-project2/golf-join/">
+<meta property="og:image" content="https://kdk456.github.io/my-project2/golf-join/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="수도권 인증 골프 조인 · 4단계 인증 패스">
+<meta name="twitter:description" content="타수 인증 · 직업군 확인 · 노쇼 보증까지. 인증된 수도권 골퍼끼리만 조인합니다.">
+<meta name="twitter:image" content="https://kdk456.github.io/my-project2/golf-join/og-image.png">
+<style>
+:root{
+  color-scheme: light dark;
+  --forest:#0D281E;
+  --forest-2:#17452F;
+  --turf-1:#123C2A;
+  --turf-2:#06170F;
+  --sheet:#F7F5EE;
+  --surface:#FFFDF6;
+  --surface-2:#F1EDE1;
+  --pass-bg:#FFFDF6;
+  --pass-head-1:#0D281E;
+  --pass-head-2:#17452F;
+  --ink:#10241B;
+  --ink-soft:#334A3C;
+  --muted:#78887A;
+  --line:rgba(16,36,27,.13);
+  --gold:#D4AF37;
+  --gold-deep:#9A7B25;
+  --gold-text:#8E6C1C;
+  --gold-soft:rgba(212,175,55,.14);
+  --on-gold:#231A06;
+  --accent:#0D281E;
+  --accent-2:#17452F;
+  --on-accent:#F3EDD9;
+  --accent-soft:#E9F0E3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --turf-1:#0B2A1D;
+    --turf-2:#04120C;
+    --sheet:#0B1D16;
+    --surface:#11291F;
+    --surface-2:#0E231A;
+    --pass-bg:#0F2620;
+    --pass-head-1:#123A2A;
+    --pass-head-2:#1C5A41;
+    --ink:#F3EDDD;
+    --ink-soft:#CFD8CC;
+    --muted:#8FA094;
+    --line:rgba(243,237,221,.14);
+    --gold:#D9B657;
+    --gold-deep:#B08F35;
+    --gold-text:#E3C575;
+    --gold-soft:rgba(217,182,87,.15);
+    --on-gold:#231A06;
+    --accent:#1C5A41;
+    --accent-2:#2A7A5A;
+    --on-accent:#F4EEDC;
+    --accent-soft:rgba(30,107,75,.22);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;overflow-x:hidden}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-height:100dvh;
+  padding-top:env(safe-area-inset-top);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--ink);
+  background:linear-gradient(165deg,var(--turf-1),var(--turf-2) 74%);
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+.turf{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.turf svg{display:block;width:100%;height:100%}
+.frame{position:relative;z-index:1;display:flex;flex:1 0 auto;flex-direction:column;width:100%;max-width:540px;min-height:calc(100dvh - env(safe-area-inset-top));min-width:0;margin:0 auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px 11px}
+.brand{display:flex;flex:1 1 auto;align-items:center;gap:10px;min-width:0;overflow:hidden}
+.flag{flex:0 0 28px;width:28px;height:28px}
+.brand-txt{min-width:0}
+.brand-name{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:#F6F0DC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{display:block;margin-top:2px;font-family:"Barlow Condensed",sans-serif;font-size:9.5px;font-weight:500;letter-spacing:.18em;color:rgba(233,207,135,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.counter{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.04em;color:rgba(242,236,216,.45)}
+.counter b{font-weight:700;color:#E9CF87}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:0 20px 12px}
+.bars i{height:3px;border-radius:2px;background:rgba(212,175,55,.22);transition:background .25s}
+.bars i.done{background:var(--gold)}
+.bars i.now{background:var(--gold);opacity:.55}
+.sheet{position:relative;flex:1 0 auto;min-width:0;min-height:calc(100dvh - 67px - env(safe-area-inset-top));padding:14px 18px calc(26px + env(safe-area-inset-bottom));background:var(--sheet);border-top:1px solid rgba(212,175,55,.45);border-radius:22px 22px 0 0;box-shadow:0 -22px 46px -28px rgba(0,0,0,.8)}
+.step{display:none;flex-direction:column;min-width:0}
+.step.on{display:flex;animation:in .26s ease both}
+@keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.back{position:absolute;top:12px;right:16px;display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:0;border-radius:8px;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer;z-index:2}
+.back[hidden]{display:none}
+.kicker{display:flex;align-items:center;gap:8px;margin:0;font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--gold-text)}
+.kicker::before{content:"";width:14px;height:1px;background:currentColor;opacity:.8}
+h2{margin:7px 0 0;font-size:23px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+.hint{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.tag-sample{display:inline-flex;align-items:center;margin-left:6px;padding:2px 6px;border:1px solid rgba(180,144,44,.45);border-radius:4px;font-family:"Barlow Condensed",sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;color:var(--gold-text);vertical-align:middle}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .12s ease,border-color .18s,background .18s}
+.opt:active{transform:scale(.985)}
+.opt .txt{flex:1;min-width:0}
+.opt .t{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .s{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .go{display:flex;flex:0 0 auto;color:var(--muted);opacity:.5;transition:opacity .18s}
+.opt .mark{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent-2);transition:background .18s,color .18s}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.opt[aria-pressed="true"] .mark{background:var(--accent);color:#E9CF87}
+.opt[aria-pressed="true"] .go{opacity:0}
+.ico{display:block;width:18px;height:18px}
+.band{display:flex;align-items:baseline;justify-content:center;gap:1px;flex:0 0 50px;width:50px;font-family:"Barlow Condensed",sans-serif;line-height:1;color:var(--ink)}
+.band b{font-size:24px;font-weight:600;letter-spacing:.01em}
+.band i{font-size:11px;font-style:normal;font-weight:500;color:var(--muted)}
+.band.wide{align-items:center;font-family:Pretendard,sans-serif;font-size:15px;font-weight:700;color:var(--ink-soft)}
+.backchip{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;margin:2px 0 0;padding:6px 11px 6px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-soft);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.hide{display:none !important}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.chip.span2{grid-column:1/-1}
+.subchip-row{display:flex;justify-content:center;margin-top:10px}
+.chip.subtle{width:auto;min-height:34px;padding:0 14px;border-style:dashed;background:transparent;color:var(--muted);font-size:12px;font-weight:600}
+.chip.subtle[aria-pressed="true"]{border-style:solid;background:var(--accent);color:var(--on-accent)}
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 16px;border:0;border-radius:14px;background:linear-gradient(180deg,#EBD48F,#D4AF37 62%,#BE972C);color:var(--on-gold);font:inherit;font-size:16px;font-weight:800;letter-spacing:-.02em;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 12px 24px -14px rgba(160,124,30,.9),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s ease}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.4;box-shadow:none;pointer-events:none}
+.btn.ghost{min-height:48px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);font-size:14px;font-weight:700;box-shadow:none}
+.btn .ico{width:19px;height:19px}
+
+/* ── 멤버십 패스 ───────────────────────────── */
+.pass{position:relative;margin-top:14px;border:1px solid rgba(180,144,44,.6);border-radius:16px;overflow:hidden;background:var(--pass-bg);box-shadow:0 26px 44px -32px rgba(3,20,12,.95),0 1px 0 rgba(255,255,255,.5) inset}
+.pass::after{content:"";position:absolute;inset:5px;border:1px solid rgba(212,175,55,.32);border-radius:12px;pointer-events:none}
+.pass-head{display:flex;align-items:center;gap:8px;padding:9px 13px;background:linear-gradient(100deg,var(--pass-head-1),var(--pass-head-2));color:#F2ECDC;border-bottom:1px solid rgba(212,175,55,.35)}
+.crest{flex:0 0 20px;width:20px;height:20px}
+.pass-society{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:10.5px;letter-spacing:.13em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pass-kind{display:block;margin-top:1px;font-family:"Barlow Condensed",sans-serif;font-size:8px;letter-spacing:.24em;color:rgba(233,207,135,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pass-serial{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.02em;color:rgba(242,236,216,.8);white-space:nowrap}
+.pass-id{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:13px 14px 0}
+.pass-id-main{min-width:0}
+.pass-label{display:block;font-family:"Barlow Condensed",sans-serif;font-size:8.5px;letter-spacing:.24em;color:var(--gold-text)}
+.pass-name{margin:3px 0 0;font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pass-meta{margin:4px 0 0;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pass-meta.empty{color:var(--muted)}
+.pass-avg{flex:0 0 auto;text-align:right;padding-bottom:2px}
+.pass-avg span{display:block;font-family:"Barlow Condensed",sans-serif;font-size:8.5px;letter-spacing:.2em;color:var(--muted)}
+.pass-avg b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:31px;font-weight:600;line-height:.95;color:var(--gold-text)}
+.seals{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;padding:0 10px}
+.seal{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0 0;min-width:0}
+.seal .disc{display:grid;place-items:center;width:40px;height:40px;border:1.4px dashed rgba(168,132,43,.45);border-radius:50%;color:rgba(168,132,43,.6);transition:background .3s,border-color .3s,color .3s}
+.seal .disc .ico{width:17px;height:17px}
+.seal.on .disc{border:1.4px solid transparent;background:radial-gradient(circle at 33% 27%,#F9E7AF,#D4AF37 54%,#9A7B25);color:#FFFDF4;box-shadow:0 5px 12px -7px rgba(120,90,20,.9)}
+.seal.pop .disc{animation:stamp .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stamp{0%{transform:scale(1.45);opacity:.2}60%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
+.seal-name{font-size:9.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink-soft);text-align:center;white-space:nowrap}
+.seal-val{font-family:"Barlow Condensed",sans-serif;font-size:10px;color:var(--muted);white-space:nowrap}
+.seal.on .seal-name{color:var(--ink)}
+.seal.on .seal-val{color:var(--gold-text)}
+.pass-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 14px 0;padding:8px 0 10px;border-top:1px dashed rgba(168,132,43,.42);font-size:10px;color:var(--ink-soft)}
+.pass-foot .l{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pass-foot .r{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.04em;color:var(--gold-text)}
+.pass.ready{box-shadow:0 26px 44px -30px rgba(3,20,12,.95),0 0 0 1px rgba(212,175,55,.35),0 0 26px -14px rgba(212,175,55,.55)}
+
+.field{display:block;margin-top:14px}
+.field-k{display:block;margin-bottom:6px;font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.field input{display:block;width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.field input::placeholder{color:var(--muted);font-weight:500}
+.field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.group{margin-top:14px}
+
+/* ── 조인 대기방 ──────────────────────────── */
+.rooms{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding-top:4px}
+.room{position:relative;display:flex;flex-direction:column;gap:9px;width:100%;min-width:0;padding:11px 12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .12s}
+.room:active{transform:scale(.99)}
+.room.best{border-color:rgba(180,144,44,.6)}
+.room[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 10px 22px -20px rgba(0,0,0,.6)}
+.room-top{display:flex;align-items:center;gap:9px;width:100%}
+.room-time{flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:600;line-height:1;letter-spacing:.01em}
+.room-info{flex:1;min-width:0;padding-left:9px;border-left:1px solid var(--line)}
+.room-title{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-sub{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-cap{flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:600;color:var(--gold-text);line-height:1}
+.room-cap i{font-style:normal;font-size:11px;color:var(--muted)}
+.players{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.pl{display:inline-flex;align-items:center;gap:3px;padding:3px 6px 3px 4px;border-radius:6px;background:var(--gold-soft);color:var(--ink-soft);font-size:9.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.pl .ico{width:10px;height:10px;color:var(--gold-text)}
+.pl.empty{padding:3px 7px;border:1px dashed rgba(180,144,44,.5);background:transparent;color:var(--muted);font-weight:600}
+.room-tag{position:absolute;top:-8px;left:12px;padding:2px 6px;border-radius:4px;background:linear-gradient(180deg,#EBD48F,#D4AF37);color:#241B05;font-size:8.5px;font-weight:800;letter-spacing:.04em}
+.summary{display:flex;flex-direction:column;gap:3px;margin-top:14px;padding:11px 13px;border:1px dashed rgba(180,144,44,.5);border-radius:12px;background:var(--surface-2)}
+.summary .k{font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.summary .v{font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all}
+.summary .sum-text{white-space:pre-line;font-size:12.5px;font-weight:600;line-height:1.62;letter-spacing:-.01em;color:var(--ink-soft);-webkit-user-select:text;user-select:text}
+.summary .sum-text::selection{background:var(--gold-soft)}
+.reset{align-self:center;margin-top:4px;padding:8px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ── 복사 완료 토스트 ─────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;gap:4px;width:min(92vw,420px);padding:11px 14px 12px;border:1px solid rgba(212,175,55,.55);border-radius:13px;background:linear-gradient(160deg,#17452F,#0D281E);color:#F4EEDC;box-shadow:0 18px 34px -18px rgba(0,0,0,.9);opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s ease,transform .22s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast-t{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.toast-t::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.toast-s{font-size:11.5px;line-height:1.5;color:rgba(242,236,216,.82);word-break:keep-all}
+@media (max-width:359px){
+  .brand-name{font-size:14px}
+  .brand-sub{font-size:8px;letter-spacing:.12em}
+  .pass-society{font-size:9px;letter-spacing:.08em}
+  .pass-kind{font-size:7px;letter-spacing:.14em}
+  .pass-name{font-size:20px}
+  .pass-avg b{font-size:27px}
+  .pass-foot{font-size:9px}
+  .pass-foot .r{display:none}
+  .seal-name{font-size:9px}
+  .room-title{font-size:12.5px}
+  .room-time{font-size:22px}
+  .pl{font-size:9px}
+}
+@media (min-width:700px){
+  body{padding-top:40px;padding-bottom:40px}
+  .frame{flex:0 0 auto;min-height:0;max-width:600px}
+  .sheet{flex:0 0 auto;min-height:0;border-radius:22px;padding-bottom:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DSTPPN9GHX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DSTPPN9GHX');
+</script>
+</head>
+<body>
+
+<div class="turf" aria-hidden="true">
+  <svg viewBox="0 0 440 900" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#D4AF37" stroke-opacity=".13" stroke-width="1.1">
+      <path d="M-50 70C70 40 165 115 255 82S405 30 490 66"/>
+      <path d="M-50 118C70 88 165 163 255 130S405 78 490 114"/>
+      <path d="M-50 170C75 135 170 215 260 180S410 130 490 165"/>
+      <path d="M-50 228C80 188 175 272 265 235S415 186 490 222"/>
+      <path d="M-50 292C85 248 180 336 270 298S420 252 490 288"/>
+      <path d="M-50 362C90 315 185 406 275 366S425 322 490 358"/>
+      <path d="M-50 440C95 390 190 484 280 442S430 400 490 436"/>
+      <path d="M-50 526C100 472 195 570 285 526S435 486 490 522"/>
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-opacity=".045" stroke-width="1">
+      <circle cx="366" cy="742" r="150"/>
+      <circle cx="366" cy="742" r="205"/>
+      <circle cx="366" cy="742" r="262"/>
+    </g>
+  </svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.3A7 7 0 1 0 5 9.7C5 14.6 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.6" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 7l1.2-2h5.6L16 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 15h4M15.5 9.5h1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.4 3.4c-.6.5-1.6 0-1.6-.8V6.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="frame">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="flag" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M8 27V7" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 7.5l13 4.2-13 4.2z" fill="#D4AF37"/>
+        <ellipse cx="21.6" cy="26" rx="4.6" ry="2" fill="#F6F0DC" opacity=".85"/>
+        <path d="M6 29.5h16" stroke="#F6F0DC" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-txt">
+        <h1 class="brand-name">수도권 인증 골프 조인</h1>
+        <span class="brand-sub">SEOUL &amp; GYEONGGI · MEMBERS ONLY</span>
+      </div>
+    </div>
+    <div class="counter"><b id="cnt">01</b>/05</div>
+  </header>
+  <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main class="sheet">
+    <button class="back" id="back" type="button" hidden>&larr; <span id="backLabel">권역</span></button>
+
+    <!-- 1 · 권역 -->
+    <section class="step on" data-step="1">
+      <p class="kicker">01 · 권역</p>
+      <h2>어디서 치실래요?</h2>
+      <div class="opts">
+        <button class="opt" type="button" data-save="metro.region" data-value="경기 남부" aria-pressed="false">
+          <span class="mark"><svg class="ico"><use href="#i-pin"/></svg></span>
+          <span class="txt"><span class="t">경기 남부</span><span class="s">용인 · 화성 · 안성</span></span>
+          <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="opt" type="button" data-save="metro.region" data-value="경기 동부" aria-pressed="false">
+          <span class="mark"><svg class="ico"><use href="#i-pin"/></svg></span>
+          <span class="txt"><span class="t">경기 동부</span><span class="s">여주 · 이천 · 광주</span></span>
+          <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="opt" type="button" data-save="metro.region" data-value="경기 북부·강원권" aria-pressed="false">
+          <span class="mark"><svg class="ico"><use href="#i-pin"/></svg></span>
+          <span class="txt"><span class="t">경기 북부·강원권</span><span class="s">파주 · 포천 · 가평 · 춘천</span></span>
+          <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="opt" type="button" data-save="metro.region" data-value="인천·서부" aria-pressed="false">
+          <span class="mark"><svg class="ico"><use href="#i-pin"/></svg></span>
+          <span class="txt"><span class="t">인천·서부</span><span class="s">영종도 · 송도 · 김포</span></span>
+          <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="opt" type="button" data-save="metro.region" data-value="수도권 어디든 OK" aria-pressed="false">
+          <span class="mark"><svg class="ico"><use href="#i-check"/></svg></span>
+          <span class="txt"><span class="t">수도권 어디든 OK</span><span class="s">서울 포함 · 거리 상관없이</span></span>
+          <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+      <div class="subchip-row">
+        <button class="chip subtle" type="button" data-save="metro.region" data-value="제주 원정" aria-pressed="false">제주 원정도 가능</button>
+      </div>
+    </section>
+
+    <!-- 2 · 타수 -->
+    <section class="step" data-step="2">
+      <p class="kicker">02 · 타수</p>
+      <div id="scoreBlock">
+        <h2>평균 타수는요?</h2>
+        <div class="opts">
+          <button class="opt" type="button" data-save="metro.score" data-value="70대" aria-pressed="false">
+            <span class="band"><b>70</b><i>대</i></span>
+            <span class="txt"><span class="t">70대</span><span class="s">싱글 플레이어</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="opt" type="button" data-save="metro.score" data-value="80대" aria-pressed="false">
+            <span class="band"><b>80</b><i>대</i></span>
+            <span class="txt"><span class="t">80대</span><span class="s">제일 많은 구간</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="opt" type="button" data-save="metro.score" data-value="90대" aria-pressed="false">
+            <span class="band"><b>90</b><i>대</i></span>
+            <span class="txt"><span class="t">90대</span><span class="s">보기 플레이</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="opt" type="button" data-save="metro.score" data-value="100대 초반" aria-pressed="false">
+            <span class="band"><b>100</b><i>대</i></span>
+            <span class="txt"><span class="t">100대 초반</span><span class="s">언더 100 도전</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="opt" type="button" data-save="metro.score" data-value="명랑" aria-pressed="false">
+            <span class="band wide">명랑</span>
+            <span class="txt"><span class="t">명랑 골퍼</span><span class="s">100타 이상도 즐겁게</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="methodBlock" class="hide">
+        <button class="backchip" id="backScore" type="button">&larr; <span id="backScoreVal">타수</span></button>
+        <h2>어떻게 인증할까요?</h2>
+        <div class="opts">
+          <button class="opt" type="button" data-save="metro.verify" data-value="스마트스코어 캡처" aria-pressed="false">
+            <span class="mark"><svg class="ico"><use href="#i-camera"/></svg></span>
+            <span class="txt"><span class="t">스마트스코어 캡처</span><span class="s">제일 빠름 · 30초</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="opt" type="button" data-save="metro.verify" data-value="스코어카드 사진" aria-pressed="false">
+            <span class="mark"><svg class="ico"><use href="#i-card"/></svg></span>
+            <span class="txt"><span class="t">스코어카드 사진</span><span class="s">라운드 끝나고 한 장</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="opt" type="button" data-save="metro.verify" data-value="첫 라운드 현장 확인" aria-pressed="false">
+            <span class="mark"><svg class="ico"><use href="#i-check"/></svg></span>
+            <span class="txt"><span class="t">첫 라운드 현장 확인</span><span class="s">인증 전에도 조인 가능</span></span>
+            <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+        </div>
+        <p class="hint">캡처는 운영자만 보고, 카드엔 뱃지만 붙어요.</p>
+      </div>
+    </section>
+
+    <!-- 3 · 매너 -->
+    <section class="step" data-step="3">
+      <p class="kicker">03 · 매너</p>
+      <h2>같이 칠 때, 이건 지켜요</h2>
+      <div class="chips">
+        <button class="chip" type="button" data-save="metro.manner.cart" data-multi="1" data-value="카트비·그린피 1/N" aria-pressed="false">1/N 깔끔</button>
+        <button class="chip" type="button" data-save="metro.manner.deposit" data-multi="1" data-value="노쇼 보증금 동의" aria-pressed="false">노쇼 보증</button>
+        <button class="chip" type="button" data-save="metro.manner.mood" data-multi="1" data-value="사진·음주 가볍게" aria-pressed="false">사진·음주 가볍게</button>
+        <button class="chip" type="button" data-save="metro.manner.beginner" data-multi="1" data-value="초보 배려" aria-pressed="false">초보 배려</button>
+        <button class="chip span2" type="button" data-save="metro.manner.pace" data-multi="1" data-value="빠른 진행" aria-pressed="false">빠른 진행</button>
+      </div>
+      <p class="hint">처음엔 1/N·노쇼 보증이 골라져 있어요.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-next="4">이 매너로 조인</button>
+      </div>
+    </section>
+
+    <!-- 4 · 멤버십 카드 -->
+    <section class="step" data-step="4">
+      <p class="kicker">04 · 멤버십</p>
+      <h2>내 인증 카드</h2>
+
+      <div class="pass" id="pass">
+        <div class="pass-head">
+          <svg class="crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.6l7.6 2.9v7c0 4.4-3.1 7.3-7.6 8.5-4.5-1.2-7.6-4.1-7.6-8.5v-7L12 2.6z" fill="none" stroke="#E9CF87" stroke-width="1.1"/>
+            <path d="M12 7.6l1.3 2.9 3.1.3-2.3 2.1.7 3-2.8-1.6-2.8 1.6.7-3-2.3-2.1 3.1-.3z" fill="#E9CF87" opacity=".9"/>
+          </svg>
+          <div>
+            <span class="pass-society">METRO GOLF SOCIETY</span>
+            <span class="pass-kind">VERIFIED MEMBER PASS</span>
+          </div>
+          <span class="pass-serial" id="tSerial">NO. G-0000</span>
+        </div>
+
+        <div class="pass-id">
+          <div class="pass-id-main">
+            <span class="pass-label">MEMBER</span>
+            <p class="pass-name" id="tName">수도권골퍼</p>
+            <p class="pass-meta empty" id="tMeta">권역 · 연령대 · 직업군</p>
+          </div>
+          <div class="pass-avg">
+            <span>AVG</span>
+            <b id="tAvg">—</b>
+          </div>
+        </div>
+
+        <div class="seals">
+          <div class="seal" data-seal="score">
+            <span class="disc"><svg class="ico"><use href="#i-check"/></svg></span>
+            <span class="seal-name">타수 인증</span>
+            <span class="seal-val" id="vScore">—</span>
+          </div>
+          <div class="seal" data-seal="job">
+            <span class="disc"><svg class="ico"><use href="#i-check"/></svg></span>
+            <span class="seal-name">직업군 확인</span>
+            <span class="seal-val" id="vJob">—</span>
+          </div>
+          <div class="seal" data-seal="deposit">
+            <span class="disc"><svg class="ico"><use href="#i-check"/></svg></span>
+            <span class="seal-name">노쇼 보증</span>
+            <span class="seal-val" id="vDeposit">—</span>
+          </div>
+        </div>
+
+        <div class="pass-foot">
+          <span class="l" id="tFoot">인증 방식 · 매너 약속</span>
+          <span class="r">18 HOLES · 2026</span>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field-k">닉네임</span>
+        <input id="nick" type="text" maxlength="12" placeholder="수도권골퍼" autocomplete="nickname" enterkeyhint="done">
+      </label>
+
+      <div class="group">
+        <span class="field-k">연령대</span>
+        <div class="chips">
+          <button class="chip" type="button" data-save="metro.age" data-value="20대" aria-pressed="false">20대</button>
+          <button class="chip" type="button" data-save="metro.age" data-value="30대" aria-pressed="false">30대</button>
+          <button class="chip" type="button" data-save="metro.age" data-value="40대" aria-pressed="false">40대</button>
+          <button class="chip" type="button" data-save="metro.age" data-value="50대+" aria-pressed="false">50대+</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="field-k">직업군</span>
+        <div class="chips">
+          <button class="chip" type="button" data-save="metro.job" data-value="자영업" aria-pressed="false">자영업</button>
+          <button class="chip" type="button" data-save="metro.job" data-value="전문직" aria-pressed="false">전문직</button>
+          <button class="chip" type="button" data-save="metro.job" data-value="직장인" aria-pressed="false">직장인</button>
+          <button class="chip" type="button" data-save="metro.job" data-value="기타" aria-pressed="false">기타</button>
+        </div>
+      </div>
+
+      <p class="hint">실명·연락처는 안 보여요. 운영자만 확인해요.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-next="5" id="next4" disabled>이 카드로 신청</button>
+      </div>
+    </section>
+
+    <!-- 5 · 신청 -->
+    <section class="step" data-step="5">
+      <p class="kicker">05 · 신청</p>
+      <h2>이번 주 열린 조인<span class="tag-sample">SAMPLE</span></h2>
+      <div class="rooms" id="rooms"></div>
+      <p class="hint" id="roomHint">누가 치는지 보이고, 전원 타수·매너 인증이에요.</p>
+
+      <div class="summary">
+        <span class="k">오픈채팅방에 보낼 내용</span>
+        <p class="v sum-text" id="sumText">아직 고른 게 없어요</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn" id="applyBtn" href="https://open.kakao.com/o/sSyqdy0i" target="_blank" rel="noopener">
+          <svg class="ico"><use href="#i-chat"/></svg>오픈채팅으로 인증 신청
+        </a>
+        <button class="btn ghost" type="button" id="saveCard">
+          <svg class="ico"><use href="#i-down"/></svg>뱃지 카드 이미지로 저장
+        </button>
+      </div>
+      <p class="hint" id="applyHint" style="text-align:center">버튼을 누르면 내 선택 요약이 복사되고 오픈채팅방이 열려요.<br>붙여넣은 뒤 스마트스코어 캡처를 보내 주세요.</p>
+      <p class="hint" style="text-align:center">저장한 카드는 스레드·당근에 올리기 좋아요.</p>
+      <button class="reset" type="button" id="resetBtn">입력 지우고 처음부터</button>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-t" id="toastTitle">선택 요약 복사 완료</span>
+  <span class="toast-s" id="toastSub">오픈채팅방에 붙여넣기 후 스마트스코어 캡처를 보내 주세요</span>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var ls = {
+    get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+    del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  var K = {
+    region:'metro.region', score:'metro.score', verify:'metro.verify',
+    nickname:'metro.nickname', age:'metro.age', job:'metro.job', room:'metro.room',
+    mannerDeposit:'metro.manner.deposit'
+  };
+  var MANNERS = [
+    {key:'metro.manner.cart', label:'카트비·그린피 1/N', short:'1/N', def:true},
+    {key:'metro.manner.deposit', label:'노쇼 보증금 동의', short:'노쇼보증', def:true},
+    {key:'metro.manner.mood', label:'사진·음주 가볍게', short:'가볍게', def:false},
+    {key:'metro.manner.beginner', label:'초보 배려', short:'초보배려', def:false},
+    {key:'metro.manner.pace', label:'빠른 진행', short:'빠른진행', def:false}
+  ];
+  var REGION_SHORT = {
+    '경기 남부':'경기남부', '경기 동부':'경기동부', '경기 북부·강원권':'북부·강원',
+    '인천·서부':'인천·서부', '수도권 어디든 OK':'수도권', '제주 원정':'제주 원정'
+  };
+  var SCORE_SHORT = {'70대':'70s','80대':'80s','90대':'90s','100대 초반':'100s','명랑':'100+'};
+  var VERIFY_SHORT = {
+    '스마트스코어 캡처':'스마트스코어', '스코어카드 사진':'스코어카드', '첫 라운드 현장 확인':'현장 확인'
+  };
+  var STEP_NAMES = ['권역','타수','매너','내 카드','신청'];
+  var CAP = 4;
+
+  var ROOMS = [
+    {day:'이번 주 토', short:'토', time:'07:30', course:'용인 CC', area:'경기 남부', band:'80~90대',
+     players:[{a:'80대',j:'전문직'},{a:'80대 후반',j:'자영업'},{a:'90대 초반',j:'대기업'}],
+     match:['경기 남부','수도권 어디든 OK']},
+    {day:'다음 주 일', short:'일', time:'08:10', course:'가평', area:'경기 북부·강원권', band:'90대~명랑',
+     players:[{a:'90대',j:'자영업'},{a:'명랑',j:'직장인'}],
+     match:['경기 북부·강원권','수도권 어디든 OK']},
+    {day:'이번 주 수', short:'수', time:'06:40', course:'송도', area:'인천·서부', band:'80대',
+     players:[{a:'80대',j:'전문직'},{a:'80대',j:'직장인'},{a:'90대',j:'자영업'}],
+     match:['인천·서부','수도권 어디든 OK']}
+  ];
+
+  var step = 1;
+  var sealState = {score:false, job:false, deposit:false};
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function shortRegion(v){ return v ? (REGION_SHORT[v] || v) : ''; }
+  function scoreShort(v){ return v ? (SCORE_SHORT[v] || v) : ''; }
+  function verifyShort(v){ return v ? (VERIFY_SHORT[v] || v) : ''; }
+  function defaultNick(){ return (REGION_SHORT[ls.get(K.region)] || '수도권') + '골퍼'; }
+  function mannerTags(){
+    return MANNERS.filter(function(m){ return ls.get(m.key); }).map(function(m){ return m.short; });
+  }
+  function countManners(){ return mannerTags().length; }
+
+  function serial(){
+    var s = [ls.get(K.nickname) || defaultNick(), ls.get(K.age) || '', ls.get(K.job) || '', ls.get(K.region) || ''].join('|');
+    var h = 7;
+    for (var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) % 9000; }
+    return String(1000 + h);
+  }
+
+  function applySaved(){
+    $$('[data-save]').forEach(function(el){
+      var v = ls.get(el.getAttribute('data-save'));
+      el.setAttribute('aria-pressed', (v !== null && v === el.getAttribute('data-value')) ? 'true' : 'false');
+    });
+  }
+
+  function setSeal(key, on, val){
+    var el = $('.seal[data-seal="' + key + '"]');
+    if (!el) return;
+    var changed = (on && !sealState[key]);
+    el.classList.toggle('on', on);
+    var v = el.querySelector('.seal-val');
+    if (v) v.textContent = val;
+    if (changed){
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+      setTimeout(function(){ el.classList.remove('pop'); }, 620);
+    }
+    sealState[key] = on;
+  }
+
+  function updatePass(){
+    var nick = ls.get(K.nickname) || defaultNick();
+    var age = ls.get(K.age), job = ls.get(K.job);
+    var region = shortRegion(ls.get(K.region));
+    var score = scoreShort(ls.get(K.score));
+    var verify = verifyShort(ls.get(K.verify));
+    var tags = mannerTags();
+
+    var nameEl = $('#tName');
+    if (nameEl.textContent !== nick){
+      nameEl.textContent = nick;
+      nameEl.classList.remove('t-change');
+      void nameEl.offsetWidth;
+      nameEl.classList.add('t-change');
+    }
+
+    var meta = [region, age, job].filter(Boolean);
+    var metaEl = $('#tMeta');
+    metaEl.textContent = meta.length ? meta.join(' · ') : '권역 · 연령대 · 직업군';
+    metaEl.classList.toggle('empty', !meta.length);
+
+    $('#tAvg').textContent = score || '—';
+    $('#tSerial').textContent = 'NO. G-' + serial();
+
+    setSeal('score', !!ls.get(K.score), score || '—');
+    setSeal('job', !!(age && job), job || '—');
+    setSeal('deposit', !!ls.get(K.mannerDeposit), ls.get(K.mannerDeposit) ? '동의' : '미동의');
+
+    var foot = [];
+    if (verify) foot.push(verify + ' 인증');
+    if (tags.length) foot.push(tags.slice(0,2).join(' · '));
+    $('#tFoot').textContent = foot.length ? foot.join(' · ') : '인증 방식 · 매너 약속';
+
+    var ready = !!ls.get(K.score) && !!(age && job) && !!ls.get(K.mannerDeposit);
+    $('#pass').classList.toggle('ready', ready);
+
+    var nb = $('#next4');
+    if (nb) nb.disabled = !(age && job);
+  }
+
+  function renderRooms(){
+    var region = ls.get(K.region) || '';
+    var saved = ls.get(K.room);
+    var list = ROOMS.map(function(r){ return {r:r, best:r.match.indexOf(region) >= 0}; });
+    list.sort(function(a,b){ return (b.best?1:0) - (a.best?1:0); });
+
+    var usedBest = false;
+    var html = list.map(function(item){
+      var r = item.r;
+      var value = r.short + ' ' + r.time + ' · ' + r.course;
+      var tag = '';
+      if (item.best && !usedBest){ tag = '<span class="room-tag">내 권역</span>'; usedBest = true; }
+
+      var pills = r.players.map(function(p){
+        return '<span class="pl"><svg class="ico"><use href="#i-check"/></svg>' + p.a + '·' + p.j + '</span>';
+      }).join('');
+      var open = CAP - r.players.length;
+      if (open > 0) pills += '<span class="pl empty">+' + open + '석</span>';
+
+      var on = (saved === value) ? 'true' : 'false';
+      return '<button type="button" class="room' + (item.best ? ' best' : '') + '" data-save="metro.room" data-value="' + esc(value) + '" aria-pressed="' + on + '">'
+        + tag
+        + '<span class="room-top">'
+        +   '<span class="room-time">' + r.time + '</span>'
+        +   '<span class="room-info"><span class="room-title">' + r.course + ' · ' + r.area + '</span><span class="room-sub">' + r.day + ' · ' + r.band + '</span></span>'
+        +   '<span class="room-cap">' + r.players.length + '<i>/' + CAP + '</i></span>'
+        + '</span>'
+        + '<span class="players">' + pills + '</span>'
+        + '</button>';
+    }).join('');
+
+    $('#rooms').innerHTML = html;
+
+    if (!$('.room[aria-pressed="true"]', $('#rooms'))){
+      var first = $('#rooms .room');
+      if (first){
+        first.setAttribute('aria-pressed','true');
+        ls.set(K.room, first.getAttribute('data-value'));
+      }
+    }
+  }
+
+  function updateSummary(){
+    var picked = ls.get(K.region) || ls.get(K.score) || ls.get(K.verify) || ls.get(K.age) || ls.get(K.job);
+    $('#sumText').textContent = picked ? applySummary() : '아직 고른 게 없어요';
+  }
+
+  function applySummary(){
+    var lines = ['[수도권 인증 골프 조인] 인증 신청'];
+    var age = ls.get(K.age), job = ls.get(K.job);
+    var tags = mannerTags();
+    lines.push('닉네임: ' + (ls.get(K.nickname) || defaultNick()));
+    lines.push('권역: ' + (ls.get(K.region) || '미선택'));
+    lines.push('평균 타수: ' + (ls.get(K.score) || '미선택'));
+    lines.push('인증 방식: ' + (ls.get(K.verify) || '미선택'));
+    lines.push('연령대·직업군: ' + (([age, job].filter(Boolean).join(' · ')) || '미선택'));
+    lines.push('희망 조인: ' + (ls.get(K.room) || '미선택'));
+    if (tags.length) lines.push('매너: ' + tags.join(' · '));
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text){
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try{ ta.focus(); ta.select(); }catch(e){}
+      if (ta.setSelectionRange){ try{ ta.setSelectionRange(0, text.length); }catch(e){} }
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      return ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  var toastTimer = null;
+  function showToast(ok){
+    var t = $('#toast');
+    if (!t) return;
+    $('#toastTitle').textContent = ok ? '선택 요약 복사 완료' : '요약을 복사하지 못했어요';
+    $('#toastSub').textContent = ok
+      ? '오픈채팅방에 붙여넣기 후 스마트스코어 캡처를 보내 주세요'
+      : '아래 내용을 길게 눌러 복사한 뒤 오픈채팅방에 붙여넣어 주세요';
+    t.classList.add('on');
+    if (!ok) selectSummary();
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 6500);
+  }
+
+  function selectSummary(){
+    var el = $('#sumText');
+    if (!el || !window.getSelection) return;
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+
+  function onApply(){
+    if (typeof gtag === 'function'){
+      gtag('event', 'golf_join_apply', {
+        region: ls.get(K.region) || '',
+        score: ls.get(K.score) || '',
+        verify: ls.get(K.verify) || '',
+        age: ls.get(K.age) || '',
+        job: ls.get(K.job) || '',
+        room: ls.get(K.room) || ''
+      });
+    }
+    copyText(applySummary()).then(function(){ showToast(true); }, function(){ showToast(false); });
+  }
+
+  function showMethod(){
+    $('#scoreBlock').classList.add('hide');
+    $('#methodBlock').classList.remove('hide');
+    $('#backScoreVal').textContent = scoreShort(ls.get(K.score)) || '타수';
+  }
+  function showScores(){
+    $('#methodBlock').classList.add('hide');
+    $('#scoreBlock').classList.remove('hide');
+  }
+  function syncMethod(){
+    if (ls.get(K.score)) showMethod(); else showScores();
+  }
+
+  function setStep(n){
+    step = Math.min(5, Math.max(1, n));
+    $$('.step').forEach(function(s){
+      s.classList.toggle('on', Number(s.getAttribute('data-step')) === step);
+    });
+    $$('#bars i').forEach(function(b,i){
+      b.className = (i + 1 < step) ? 'done' : ((i + 1 === step) ? 'now' : '');
+    });
+    $('#cnt').textContent = ('0' + step).slice(-2);
+    $('#back').hidden = (step === 1);
+    if (step > 1) $('#backLabel').textContent = STEP_NAMES[step - 2];
+
+    if (step === 2) syncMethod();
+    if (step === 4) updatePass();
+    if (step === 5){
+      renderRooms();
+      updateSummary();
+      $('#roomHint').textContent = (ls.get(K.region) === '제주 원정')
+        ? '제주 원정은 시즌 방으로 따로 열려요.'
+        : '누가 치는지 보이고, 전원 타수·매너 인증이에요.';
+    }
+    window.scrollTo(0,0);
+  }
+
+  function firstIncomplete(){
+    if (!ls.get(K.region)) return 1;
+    if (!ls.get(K.score)) return 2;
+    if (!ls.get(K.verify)) return 2;
+    if (!countManners()) return 3;
+    if (!ls.get(K.age) || !ls.get(K.job)) return 4;
+    return 5;
+  }
+
+  document.addEventListener('click', function(e){
+    var nextEl = e.target.closest('[data-next]');
+    if (nextEl){ setStep(Number(nextEl.getAttribute('data-next'))); return; }
+
+    var el = e.target.closest('[data-save]');
+    if (!el) return;
+    var key = el.getAttribute('data-save');
+    var val = el.getAttribute('data-value');
+    var multi = el.hasAttribute('data-multi');
+
+    if (multi){
+      var on = el.getAttribute('aria-pressed') === 'true';
+      el.setAttribute('aria-pressed', on ? 'false' : 'true');
+      if (on) ls.del(key); else ls.set(key, val);
+      updatePass();
+      return;
+    }
+
+    ls.set(key, val);
+    $$('[data-save="' + key + '"]').forEach(function(b){
+      b.setAttribute('aria-pressed', b === el ? 'true' : 'false');
+    });
+
+    if (key === K.region){
+      $('#nick').placeholder = defaultNick();
+      updatePass();
+      setTimeout(function(){ setStep(2); }, 170);
+    } else if (key === K.score){
+      updatePass();
+      showMethod();
+    } else if (key === K.verify){
+      updatePass();
+      setTimeout(function(){ setStep(3); }, 170);
+    } else if (key === K.room){
+      updateSummary();
+    } else if (key === K.age || key === K.job){
+      updatePass();
+    }
+  });
+
+  $('#back').addEventListener('click', function(){ setStep(step - 1); });
+  $('#backScore').addEventListener('click', function(){ showScores(); });
+
+  $('#nick').addEventListener('input', function(){
+    var v = $('#nick').value.trim();
+    if (v) ls.set(K.nickname, v); else ls.del(K.nickname);
+    updatePass();
+  });
+
+  $('#resetBtn').addEventListener('click', function(){
+    Object.keys(K).forEach(function(k){ ls.del(K[k]); });
+    MANNERS.forEach(function(m){ ls.del(m.key); });
+    location.reload();
+  });
+
+  function roundRect(g,x,y,w,h,r){
+    g.beginPath();
+    g.moveTo(x+r,y);
+    g.arcTo(x+w,y,x+w,y+h,r);
+    g.arcTo(x+w,y+h,x,y+h,r);
+    g.arcTo(x,y+h,x,y,r);
+    g.arcTo(x,y,x+w,y,r);
+    g.closePath();
+  }
+
+  function exportCard(){
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    if (!g || !c.toBlob) return;
+
+    var KR = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    var nick = ls.get(K.nickname) || defaultNick();
+    var age = ls.get(K.age) || '연령대';
+    var job = ls.get(K.job) || '직업군';
+    var score = scoreShort(ls.get(K.score)) || '—';
+    var region = shortRegion(ls.get(K.region)) || '—';
+    var verify = verifyShort(ls.get(K.verify));
+    var tags = mannerTags();
+    var manner = tags.length ? tags.slice(0,2).join(' · ') : '매너 약속';
+
+    var bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#123C2A'); bg.addColorStop(.6, '#0D281E'); bg.addColorStop(1, '#06170F');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    g.save();
+    g.strokeStyle = 'rgba(212,175,55,.16)'; g.lineWidth = 2;
+    for (var i = 0; i < 9; i++){
+      var yy = 80 + i * 142;
+      g.beginPath();
+      g.moveTo(-40, yy);
+      g.bezierCurveTo(240, yy - 66, 520, yy + 76, 780, yy - 8);
+      g.bezierCurveTo(920, yy - 52, 1020, yy + 18, 1120, yy - 18);
+      g.stroke();
+    }
+    g.restore();
+
+    g.fillStyle = '#F4EEDC';
+    g.font = '800 58px ' + KR;
+    g.fillText('수도권 인증 골프 조인', 84, 150);
+    g.fillStyle = 'rgba(233,207,135,.95)';
+    g.font = '600 24px "Barlow Condensed", sans-serif';
+    g.fillText('SEOUL & GYEONGGI · MEMBERS ONLY', 84, 196);
+
+    var x = 84, y = 300, w = 912, h = 700, r = 30;
+    g.save();
+    roundRect(g, x, y, w, h, r);
+    g.fillStyle = '#FBF8EE'; g.fill();
+    g.strokeStyle = 'rgba(180,144,44,.7)'; g.lineWidth = 2.5; g.stroke();
+    g.restore();
+
+    g.save();
+    roundRect(g, x, y, w, h, r); g.clip();
+    var strip = g.createLinearGradient(x, y, x + w, y);
+    strip.addColorStop(0, '#0D281E'); strip.addColorStop(1, '#17452F');
+    g.fillStyle = strip; g.fillRect(x, y, w, 96);
+    g.restore();
+
+    g.fillStyle = '#F2ECDC';
+    g.font = '500 30px "Bodoni Moda", Georgia, serif';
+    g.fillText('METRO GOLF SOCIETY', x + 40, y + 46);
+    g.fillStyle = 'rgba(233,207,135,.92)';
+    g.font = '500 18px "Barlow Condensed", sans-serif';
+    g.fillText('V E R I F I E D   M E M B E R   P A S S', x + 40, y + 74);
+    g.textAlign = 'right';
+    g.fillStyle = 'rgba(242,236,216,.8)';
+    g.font = '500 22px "JetBrains Mono", monospace';
+    g.fillText('NO. G-' + serial(), x + w - 40, y + 58);
+    g.textAlign = 'left';
+
+    g.fillStyle = '#8E6C1C';
+    g.font = '600 18px "Barlow Condensed", sans-serif';
+    g.fillText('M E M B E R', x + 44, y + 150);
+
+    var nameMax = w - 88 - 250;
+    var nameSize = 66;
+    g.font = '800 ' + nameSize + 'px ' + KR;
+    while (nameSize > 44 && g.measureText(nick).width > nameMax){
+      nameSize -= 4;
+      g.font = '800 ' + nameSize + 'px ' + KR;
+    }
+    var nameOut = nick;
+    while (nameOut.length > 1 && g.measureText(nameOut).width > nameMax){
+      nameOut = nameOut.slice(0, -1);
+    }
+    if (nameOut !== nick) nameOut = nameOut.slice(0, -1) + '…';
+    g.fillStyle = '#10241B';
+    g.fillText(nameOut, x + 44, y + 216);
+
+    g.fillStyle = '#43574A';
+    g.font = '500 28px ' + KR;
+    g.fillText([region, age, job].join(' · '), x + 44, y + 262);
+
+    g.textAlign = 'right';
+    g.fillStyle = '#8E6C1C';
+    g.font = '600 18px "Barlow Condensed", sans-serif';
+    g.fillText('A V G', x + w - 44, y + 168);
+    g.fillStyle = '#8E6C1C';
+    g.font = '600 62px "Barlow Condensed", sans-serif';
+    g.fillText(score, x + w - 44, y + 226);
+    g.textAlign = 'left';
+
+    var seals = [
+      {on: !!ls.get(K.score), name:'타수 인증', val:score},
+      {on: !!(ls.get(K.age) && ls.get(K.job)), name:'직업군 확인', val:job},
+      {on: !!ls.get(K.mannerDeposit), name:'노쇼 보증', val:ls.get(K.mannerDeposit) ? '동의' : '미동의'}
+    ];
+    var cy = y + 372;
+    seals.forEach(function(sl, idx){
+      var cx = x + 212 + idx * 262;
+      if (sl.on){
+        var sg = g.createLinearGradient(cx - 56, cy - 56, cx + 56, cy + 56);
+        sg.addColorStop(0, '#F9E7AF'); sg.addColorStop(.55, '#D4AF37'); sg.addColorStop(1, '#9A7B25');
+        g.beginPath(); g.arc(cx, cy, 54, 0, Math.PI * 2); g.fillStyle = sg; g.fill();
+        g.beginPath(); g.moveTo(cx - 22, cy + 2); g.lineTo(cx - 6, cy + 19); g.lineTo(cx + 24, cy - 18);
+        g.strokeStyle = '#FFFDF4'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+      } else {
+        g.beginPath(); g.arc(cx, cy, 54, 0, Math.PI * 2);
+        g.strokeStyle = 'rgba(168,132,43,.45)'; g.lineWidth = 2; g.setLineDash([5, 7]); g.stroke(); g.setLineDash([]);
+      }
+      g.fillStyle = sl.on ? '#10241B' : '#8B978C';
+      g.font = '700 24px ' + KR;
+      g.textAlign = 'center';
+      g.fillText(sl.name, cx, cy + 96);
+      g.fillStyle = sl.on ? '#8E6C1C' : '#9AA79C';
+      g.font = '500 22px ' + KR;
+      g.fillText(sl.val, cx, cy + 130);
+      g.textAlign = 'left';
+    });
+
+    g.save();
+    g.strokeStyle = 'rgba(168,132,43,.5)'; g.lineWidth = 2; g.setLineDash([6, 9]);
+    g.beginPath(); g.moveTo(x + 44, y + h - 140); g.lineTo(x + w - 44, y + h - 140); g.stroke();
+    g.restore();
+
+    var footL = [];
+    if (verify) footL.push(verify + ' 인증');
+    footL.push(manner);
+    g.fillStyle = '#43574A';
+    g.font = '500 24px ' + KR;
+    g.fillText(footL.join('  ·  '), x + 44, y + h - 78);
+    g.textAlign = 'right';
+    g.fillStyle = '#9A7B25';
+    g.font = '600 18px "JetBrains Mono", monospace';
+    g.fillText('18 HOLES · 2026', x + w - 44, y + h - 78);
+    g.textAlign = 'left';
+
+    g.fillStyle = 'rgba(242,236,216,.92)';
+    g.font = '800 42px ' + KR;
+    g.fillText('타수 인증 · 직업 확인 · 노쇼 없는 조인', 84, 1120);
+    g.fillStyle = 'rgba(242,236,216,.55)';
+    g.font = '500 28px ' + KR;
+    g.fillText('수도권에서 같이 칠 사람, 인증하고 깔끔하게.', 84, 1176);
+
+    c.toBlob(function(blob){
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'metro-golf-badge.png';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        URL.revokeObjectURL(url);
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 1500);
+    }, 'image/png');
+  }
+
+  $('#applyBtn').addEventListener('click', onApply);
+  $('#saveCard').addEventListener('click', exportCard);
+
+  function init(){
+    var canCopy = !!(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext);
+    var ah = $('#applyHint');
+    if (ah && !canCopy){
+      ah.innerHTML = '아래 내용을 길게 눌러 복사한 뒤, 버튼으로 오픈채팅방에 들어가 붙여넣어 주세요.<br>스마트스코어 캡처도 같이 보내 주세요.';
+    }
+    if (MANNERS.every(function(m){ return ls.get(m.key) === null; })){
+      MANNERS.filter(function(m){ return m.def; }).forEach(function(m){ ls.set(m.key, m.label); });
+    }
+    $('#nick').value = ls.get(K.nickname) || '';
+    $('#nick').placeholder = defaultNick();
+    applySaved();
+    updatePass();
+    setStep(firstIncomplete());
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
