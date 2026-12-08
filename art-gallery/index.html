@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>방구석 갤러리 · 1만 원 경매</title>
+<meta name="description" content="무명·학생 작가의 원화를 10,000원부터 경매로 만나는 방구석 미술전시관. 1기 작가와 첫 입찰자를 모집 중입니다." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="방구석 갤러리" />
+<meta property="og:title" content="방구석 갤러리 · 1만 원 경매" />
+<meta property="og:description" content="무명·학생 작가의 원화를 10,000원부터. 스크롤로 구경하고 마음에 들면 입찰해 보세요." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+<!-- Google tag (gtag.js) — GA4 「방구석 갤러리」 / 원래는 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QH92V19V9Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QH92V19V9Q');
+</script>
+
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE5;
+    --ink: #1C1B19;
+    --ink-muted: #6E6A63;
+    --line: rgba(28, 27, 25, 0.10);
+    --accent: #C85A32;
+    --accent-soft: rgba(200, 90, 50, 0.12);
+    --heart: #E14B4B;
+    --shadow: 0 12px 30px rgba(28, 27, 25, 0.08);
+    --frame-mat: #FAF9F6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --surface: #1E1D1B;
+      --surface-2: #282623;
+      --ink: #F2EFE9;
+      --ink-muted: #9D988E;
+      --line: rgba(242, 239, 233, 0.12);
+      --accent: #E0744C;
+      --accent-soft: rgba(224, 116, 76, 0.16);
+      --heart: #FF6B6B;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --frame-mat: #262522;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Hahmlet', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 14px;
+    scrollbar-width: none;
+  }
+  .controls::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .frame {
+    background: var(--frame-mat);
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  }
+  .badge-sample {
+    position: absolute;
+    top: 26px;
+    left: 26px;
+    background: rgba(20, 20, 19, 0.72);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .placard {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .art-title {
+    margin: 0;
+    font-family: 'Hahmlet', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .artist {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+  .like-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .like-btn:active { transform: scale(0.94); }
+  .like-btn.liked {
+    border-color: rgba(225, 75, 75, 0.35);
+    background: rgba(225, 75, 75, 0.12);
+    color: var(--heart);
+  }
+  .story {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink);
+    opacity: 0.88;
+  }
+  .meta-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .bid-box {
+    margin-top: auto;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bid-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .bid-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .bid-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .bid-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .bid-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 9px 6px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .bid-btn:active { transform: scale(0.96); }
+  .bid-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .bottom-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    z-index: 20;
+  }
+  .action-link {
+    flex: 1;
+    max-width: 260px;
+    text-align: center;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .action-link.secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .action-link.primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+    z-index: 30;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .notice-sample {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 8px 11px;
+  }
+  .notice-sample b { color: var(--ink); font-weight: 600; }
+  .tag-sample {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #1C1B19;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  button.action-link {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">OPEN GALLERY · START AT ₩10,000</div>
+    <h1>방구석 미술전시관</h1>
+    <p class="sub">무명·학생 작가의 원화를 스크롤로 구경하고, 마음에 들면 10,000원부터 입찰해 보세요.</p>
+    <p class="notice-sample">아래 4점은 서비스 예시로 만든 <b>SAMPLE 전시작</b>이에요. 실제 판매·경매 작품이 아닙니다.</p>
+  </header>
+
+  <div class="controls" id="filters">
+    <button class="chip active" data-cat="all">전체 작품 4</button>
+    <button class="chip" data-cat="acrylic">회화·아크릴</button>
+    <button class="chip" data-cat="gouache">과슈·일러스트</button>
+    <button class="chip" data-cat="watercolor">수채·스케치</button>
+  </div>
+
+  <div class="grid" id="gallery"></div>
+</div>
+
+<div class="bottom-bar">
+  <a class="action-link secondary" href="https://www.threads.com/@agdanggeobug" target="_blank" rel="noopener">스레드에서 작가 모집 보기</a>
+  <button class="action-link primary" type="button" id="openchat-soon">1:1 오픈채팅 준비 중</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ARTWORKS = [
+  {
+    id: "1",
+    cat: "acrylic",
+    badge: "미대생 출품 · 1호",
+    title: "비 온 뒤, 을지로 골목",
+    artist: "김서연 (서양화과 3학년)",
+    story: "과제 끝내고 집 가는 길, 젖은 아스팔트에 번진 간판 불빛이 예뻐서 오일파스텔로 남겼어요.",
+    meta: "오일파스텔·아크릴 · 22×16cm",
+    img: "art-1.jpg",
+    baseLikes: 14,
+    startBid: 10000
+  },
+  {
+    id: "2",
+    cat: "gouache",
+    badge: "무명 일러스트 · 1호",
+    title: "오후 4시의 창틀 고양이",
+    artist: "박민준 (독립 작업자)",
+    story: "작업실 창가에 매일 낮잠 자러 오는 동네 치즈냥이. 따뜻한 볕 느낌을 과슈로 꾹꾹 눌러 담았습니다.",
+    meta: "과슈 on 코튼지 · 20×20cm",
+    img: "art-2.jpg",
+    baseLikes: 21,
+    startBid: 10000
+  },
+  {
+    id: "3",
+    cat: "acrylic",
+    badge: "신진 작가 · 2호",
+    title: "파랑과 흙의 균형 #04",
+    artist: "이하은 (회화 작업 1년차)",
+    story: "나이프로 두껍게 올린 물감 결이 포인트예요. 원룸 흰 벽에 하나만 걸어도 분위기가 확 달라져요.",
+    meta: "아크릴 임파스토 · 27×22cm",
+    img: "art-3.jpg",
+    baseLikes: 9,
+    startBid: 10000
+  },
+  {
+    id: "4",
+    cat: "watercolor",
+    badge: "제주 스케치 · 1호",
+    title: "돌담 너머 귤나무",
+    artist: "정우진 (직장인 취미 작가)",
+    story: "주말마다 제주 바닷가 걸으며 스케치북에 그린 그림이에요. 첫 판매가 성사되면 정말 짜릿할 것 같아요.",
+    meta: "수채·펜 드로잉 · 21×15cm",
+    img: "art-4.jpg",
+    baseLikes: 18,
+    startBid: 10000
+  }
+];
+
+let currentCat = "all";
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+function getLiked(id) {
+  return localStorage.getItem("art_like_" + id) === "1";
+}
+function getBid(id, fallback) {
+  const v = parseInt(localStorage.getItem("art_bid_" + id), 10);
+  return Number.isFinite(v) && v >= fallback ? v : fallback;
+}
+
+function render() {
+  const list = currentCat === "all" ? ARTWORKS : ARTWORKS.filter(a => a.cat === currentCat);
+  const el = document.getElementById("gallery");
+  el.innerHTML = list.map(a => {
+    const liked = getLiked(a.id);
+    const likesCount = a.baseLikes + (liked ? 1 : 0);
+    const bid = getBid(a.id, a.startBid);
+    return `
+      <article class="card">
+        <div class="frame">
+          <img src="${a.img}" alt="${a.title}">
+          <span class="badge-sample">${a.badge}</span>
+          <span class="tag-sample">SAMPLE</span>
+        </div>
+        <div class="placard">
+          <div class="top-row">
+            <div>
+              <h2 class="art-title">${a.title}</h2>
+              <div class="artist">${a.artist}</div>
+            </div>
+            <button class="like-btn ${liked ? 'liked' : ''}" data-like="${a.id}">
+              <span>${liked ? '♥' : '♡'}</span>
+              <span>${likesCount}</span>
+            </button>
+          </div>
+          <p class="story">${a.story}</p>
+          <div class="meta-line">${a.meta}</div>
+          <div class="bid-box">
+            <div class="bid-head">
+              <span class="bid-label">현재 최고 입찰가</span>
+              <span class="bid-price" id="price-${a.id}">${bid.toLocaleString()}원</span>
+            </div>
+            <div class="bid-actions">
+              <button class="bid-btn" data-bid="${a.id}" data-add="1000">+1,000원</button>
+              <button class="bid-btn" data-bid="${a.id}" data-add="5000">+5,000원</button>
+              <button class="bid-btn primary" data-bid="${a.id}" data-add="10000">+10,000원</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentCat = btn.dataset.cat;
+  render();
+});
+
+document.getElementById("gallery").addEventListener("click", e => {
+  const likeBtn = e.target.closest("[data-like]");
+  if (likeBtn) {
+    const id = likeBtn.dataset.like;
+    const next = !getLiked(id);
+    const likedArt = ARTWORKS.find(x => x.id === id);
+    localStorage.setItem("art_like_" + id, next ? "1" : "0");
+    if (typeof gtag === "function") {
+      gtag("event", "art_like", {
+        art_id: id,
+        art_title: likedArt ? likedArt.title : "",
+        action: next ? "like" : "unlike"
+      });
+    }
+    render();
+    if (next) showToast("♥ 작품에 하트를 눌렀어요!");
+    return;
+  }
+  const bidBtn = e.target.closest("[data-bid]");
+  if (bidBtn) {
+    const id = bidBtn.dataset.bid;
+    const add = parseInt(bidBtn.dataset.add, 10);
+    const art = ARTWORKS.find(x => x.id === id);
+    const nextBid = getBid(id, art.startBid) + add;
+    localStorage.setItem("art_bid_" + id, String(nextBid));
+    if (typeof gtag === "function") {
+      gtag("event", "art_bid", {
+        art_id: id,
+        art_title: art.title,
+        add_amount: add,
+        bid_price: nextBid
+      });
+    }
+    render();
+    showToast(`🎉 ${nextBid.toLocaleString()}원 입찰 완료!`);
+  }
+});
+
+document.getElementById("openchat-soon").addEventListener("click", () => {
+  showToast("1기 작가 모집 중! 곧 1:1 오픈채팅이 열립니다");
+});
+
+render();
+</script>
+</body>
+</html>
