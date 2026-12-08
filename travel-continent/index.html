@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Google tag (gtag.js) — GA4 「나랑 딱 맞는 여행지 테스트」 / 시뮬연구소·원래는 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LH4S104GVB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LH4S104GVB');
+  </script>
+
+  <meta name="description" content="6문항으로 알아보는 내 취향 여행지. 아시아·유럽·북아메리카·남아메리카·오세아니아·아프리카 6대륙 중 나랑 딱 맞는 곳은?" />
+  
+  <!-- OpenGraph / KakaoTalk·Threads link preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="시뮬연구소" />
+  <meta property="og:title" content="나랑 딱 맞는 여행지 테스트 (1분 성향 테스트)" />
+  <meta property="og:description" content="일정 짜는 스타일부터 여행지에서 제일 설레는 순간까지, 6문항으로 내 취향에 딱 맞는 대륙·도시를 찾아드려요." />
+  <meta property="og:url" content="https://kdk456.github.io/my-project2/travel-continent/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="나랑 딱 맞는 여행지 테스트" />
+  <meta name="twitter:description" content="6문항으로 알아보는 내 여행지 성향, 6대륙 중 나랑 딱 맞는 곳은?" />
+  <meta name="theme-color" content="#132238" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>나랑 딱 맞는 여행지 테스트</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --card: #fffdf9;
+      --ink: #132238;
+      --muted: #64748b;
+      --line: #e5ded2;
+      --accent: #d95d39;
+      --accent-soft: #fdebe5;
+      --chip: #efe9de;
+      --shadow: 0 12px 32px rgba(19, 34, 56, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1726;
+        --card: #162235;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --line: #26354d;
+        --accent: #f07b58;
+        --accent-soft: rgba(240, 123, 88, 0.16);
+        --chip: #1e2d44;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      min-height: 100%;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+    }
+    .pass {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .pass-top {
+      background: #132238;
+      color: #f8fafc;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .pass-top .badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .body {
+      padding: 24px 20px 26px;
+    }
+    .hidden { display: none !important; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .continents-preview {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+    .c-pill {
+      background: var(--chip);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .c-pill span.code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 16px 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); opacity: 0.92; }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .bar {
+      width: 100%;
+      height: 6px;
+      background: var(--chip);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .q-title {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--chip);
+      color: var(--ink);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .opt-btn:active {
+      transform: scale(0.985);
+      border-color: var(--accent);
+    }
+
+    .perforation {
+      position: relative;
+      height: 24px;
+      margin: 20px -20px;
+      display: flex;
+      align-items: center;
+    }
+    .perforation::before {
+      content: "";
+      width: 100%;
+      border-top: 2px dashed var(--line);
+    }
+    .perforation .notch-l, .perforation .notch-r {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      top: 2px;
+    }
+    .perforation .notch-l { left: -10px; }
+    .perforation .notch-r { right: -10px; }
+
+    .stamp-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .result-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .result-title {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .result-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .stamp-svg {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+    .result-desc {
+      font-size: 15px;
+      line-height: 1.62;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .meta-box {
+      background: var(--chip);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .meta-val {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .btn-ghost {
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-full { grid-column: 1 / -1; }
+    .share-text-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--chip);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="pass">
+      <div class="pass-top">
+        <span>BOARDING PASS · SIMUL LAB</span>
+        <span class="badge">6 CONTINENTS</span>
+      </div>
+
+      <div class="body">
+        <section id="screen-intro">
+          <span class="hero-tag">✈️ 6문항 여행지 성향 테스트</span>
+          <h1>나랑 딱 맞는<br/>여행지는 어디일까?</h1>
+          <p class="sub">일정 짜는 스타일부터 여행지에서 제일 설레는 순간까지, 6번만 탭하면 내 취향에 딱 맞는 대륙·도시가 나와요.</p>
+
+          <div class="continents-preview">
+            <div class="c-pill">🍜 아시아 <span class="code">ASIA</span></div>
+            <div class="c-pill">🏛️ 유럽 <span class="code">EUROPE</span></div>
+            <div class="c-pill">🗽 북아메리카 <span class="code">N.AM</span></div>
+            <div class="c-pill">🦙 남아메리카 <span class="code">S.AM</span></div>
+            <div class="c-pill">🦘 오세아니아 <span class="code">OCE</span></div>
+            <div class="c-pill">🦁 아프리카 <span class="code">AFRICA</span></div>
+          </div>
+
+          <button class="btn-primary" id="btn-start">탑승권 발권하기</button>
+        </section>
+
+        <section id="screen-quiz" class="hidden">
+          <div class="progress-row">
+            <span id="q-step">Q1 / 6</span>
+            <span id="q-pct">17%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+          <h2 class="q-title" id="q-title"></h2>
+          <div class="options" id="q-options"></div>
+        </section>
+
+        <section id="screen-result" class="hidden">
+          <div class="stamp-wrap">
+            <div>
+              <div class="result-kicker" id="r-code">DESTINATION · ASIA</div>
+              <h2 class="result-title" id="r-title"></h2>
+              <p class="result-sub" id="r-sub"></p>
+            </div>
+            <div class="stamp-svg" id="r-stamp"></div>
+          </div>
+
+          <div class="perforation">
+            <div class="notch-l"></div>
+            <div class="notch-r"></div>
+          </div>
+
+          <p class="result-desc" id="r-desc"></p>
+
+          <div class="meta-grid">
+            <div class="meta-box">
+              <div class="meta-label">찰떡 추천 여행지</div>
+              <div class="meta-val" id="r-cities"></div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">여행 케미 베프</div>
+              <div class="meta-val" id="r-buddy"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary btn-full" id="btn-save">결과 카드 이미지 저장</button>
+            <button class="btn-ghost" id="btn-copy">결과 문구 보기</button>
+            <button class="btn-ghost" id="btn-retry">다시 테스트</button>
+          </div>
+          <div class="share-text-box hidden" id="share-text-box"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="share-canvas" width="900" height="1120" class="hidden"></canvas>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "드디어 일주일 휴가! 여행지 고를 때 제일 먼저 보는 건?",
+        opts: [
+          { text: "비행 시간 짧고 맛집·야시장 꽉 찬 곳", scores: { asia: 3, oceania: 1 } },
+          { text: "예쁜 골목길이랑 미술관·역사 분위기", scores: { europe: 3, asia: 1 } },
+          { text: "화려한 대도시 스카이라인이나 로드트립", scores: { north_america: 3, oceania: 1 } },
+          { text: "여유로운 바다·자연 속에서 푹 쉬는 힐링", scores: { oceania: 3, south_america: 1 } },
+          { text: "남들 잘 안 가는 이색적인 풍경과 모험", scores: { south_america: 2, africa: 3 } }
+        ]
+      },
+      {
+        q: "낯선 도시에 도착한 첫날 밤, 내 선택은?",
+        opts: [
+          { text: "현지인 줄 서는 로컬 맛집부터 뚫기", scores: { asia: 3, south_america: 1 } },
+          { text: "광장 노천카페에서 야경 보며 커피 한 잔", scores: { europe: 3 } },
+          { text: "네온사인 번화가·루프탑 바 텐션 즐기기", scores: { north_america: 3, asia: 1 } },
+          { text: "해변 산책하면서 파도 소리 듣기", scores: { oceania: 3, africa: 1 } },
+          { text: "불빛 없는 곳에서 쏟아지는 별 구경하기", scores: { africa: 3, south_america: 2 } }
+        ]
+      },
+      {
+        q: "여행 중 제일 돈 안 아까운 소비는?",
+        opts: [
+          { text: "배 터지게 먹는 음식 + 마사지·숙소", scores: { asia: 3, oceania: 1 } },
+          { text: "전시·건축 투어랑 감성 소품 쇼핑", scores: { europe: 3 } },
+          { text: "렌터카·공연·헬기 같은 액티비티 한 방", scores: { north_america: 3, oceania: 1 } },
+          { text: "스노클링·서핑·트레킹 같은 자연 체험", scores: { oceania: 3, south_america: 2 } },
+          { text: "사파리 지프 투어나 고대 유적지 투어", scores: { africa: 3, south_america: 2 } }
+        ]
+      },
+      {
+        q: "여행 일정이 갑자기 비 때문에 틀어졌다면?",
+        opts: [
+          { text: "바로 근처 쇼핑몰이나 실내 맛집으로 우회!", scores: { asia: 3, north_america: 1 } },
+          { text: "우산 쓰고 빗소리 들으며 카페에 죽치기", scores: { europe: 3 } },
+          { text: "비 오면 오는 대로 브런치 먹고 드라이브", scores: { oceania: 3, north_america: 2 } },
+          { text: "날씨도 모험의 일부! 우비 입고 그냥 돌진", scores: { south_america: 3, africa: 2 } }
+        ]
+      },
+      {
+        q: "카메라 앨범을 열었을 때 제일 많은 사진은?",
+        opts: [
+          { text: "음식 사진 70% + 야시장·네온사인 30%", scores: { asia: 3 } },
+          { text: "고풍스러운 건물 외관과 골목 스냅샷", scores: { europe: 3 } },
+          { text: "고층 빌딩·넓은 도로·힙한 스트릿 컷", scores: { north_america: 3 } },
+          { text: "에메랄드빛 바다·초원·코알라 같은 힐링 컷", scores: { oceania: 3 } },
+          { text: "고산지대·사막·야생 동물 같은 압도적 풍경", scores: { south_america: 2, africa: 3 } }
+        ]
+      },
+      {
+        q: "여행 끝나고 집에 돌아왔을 때 남았으면 하는 기분은?",
+        opts: [
+          { text: "진짜 잘 먹고 잘 쉬었다! 가성비 최고", scores: { asia: 3 } },
+          { text: "영화 한 편 찍고 온 듯한 여운과 감성", scores: { europe: 3 } },
+          { text: "세상 넓고 할 거 많다! 에너지 풀충전", scores: { north_america: 3 } },
+          { text: "머릿속 싹 비우고 완벽하게 충전됐다!", scores: { oceania: 3 } },
+          { text: "내 인생 버킷리스트 하나 제대로 깼다!", scores: { south_america: 3, africa: 2 } }
+        ]
+      }
+    ];
+
+    const RESULTS = {
+      asia: {
+        code: "DESTINATION · ASIA",
+        badge: "ASIA",
+        emoji: "🍜",
+        title: "감성 미식 탐험가 · 아시아",
+        sub: "맛있는 음식 + 알찬 휴식, 실패 없는 현실파",
+        desc: "장거리 비행에 체력 빼기보다, 도착하자마자 맛있게 먹고 밤늦게까지 활기찬 거리를 걷는 데서 행복을 느끼는 타입이에요. 가성비와 만족도를 둘 다 챙기는 똑똑한 여행자!",
+        cities: "도쿄 · 방콕 · 타이베이",
+        buddy: "유럽 산책자",
+        color: "#D95D39"
+      },
+      europe: {
+        code: "DESTINATION · EUROPE",
+        badge: "EUROPE",
+        emoji: "🏛️",
+        title: "낭만 아카이브 산책자 · 유럽",
+        sub: "골목의 결, 햇빛, 커피 한 잔의 여운",
+        desc: "빡빡하게 랜드마크만 찍고 지나가기보다, 오래된 건물과 미술관을 천천히 눈에 담는 걸 좋아해요. 여행이 끝나고도 한참 사진첩을 뒤적이게 만드는 감성파예요.",
+        cities: "파리 · 프라하 · 로마",
+        buddy: "아시아 미식가",
+        color: "#2B59C3"
+      },
+      north_america: {
+        code: "DESTINATION · N. AMERICA",
+        badge: "N.AMERICA",
+        emoji: "🗽",
+        title: "시원시원 텐션 메이커 · 북아메리카",
+        sub: "메가시티 야경과 끝없는 로드트립",
+        desc: "이왕 떠나는 거 눈이 번쩍 뜨이는 스케일을 보고 싶은 타입! 화려한 도심, 거대한 협곡, 시원한 드라이브 속에서 살아있는 에너지를 듬뿍 받아와요.",
+        cities: "뉴욕 · LA · 밴쿠버",
+        buddy: "오세아니아 힐러",
+        color: "#0F766E"
+      },
+      south_america: {
+        code: "DESTINATION · S. AMERICA",
+        badge: "S.AMERICA",
+        emoji: "🦙",
+        title: "열정의 버킷리스트 수집가 · 남아메리카",
+        sub: "다채로운 색감과 압도적 대자연",
+        desc: "남들 다 가는 뻔한 코스보다 ‘살면서 꼭 한 번 가보고 싶었던 곳’에 가슴이 뛰는 타입이에요. 마추픽추와 우유니처럼 경이로운 풍경 앞에서 가장 빛나는 여행자!",
+        cities: "페루 쿠스코 · 우유니 · 리우",
+        buddy: "아프리카 개척자",
+        color: "#9333EA"
+      },
+      oceania: {
+        code: "DESTINATION · OCEANIA",
+        badge: "OCEANIA",
+        emoji: "🦘",
+        title: "여유 만렙 자연 힐러 · 오세아니아",
+        sub: "푸른 바다, 피크닉, 스트레스 제로",
+        desc: "분 단위로 쪼개진 일정표보다 햇살 좋은 공원과 에메랄드빛 바다를 여유롭게 즐기는 타입이에요. 여행지에서 진짜 ‘쉼’이 뭔지 제대로 알고 돌아와요.",
+        cities: "시드니 · 멜버른 · 퀸스타운",
+        buddy: "북아메리카 텐션러",
+        color: "#0284C7"
+      },
+      africa: {
+        code: "DESTINATION · AFRICA",
+        badge: "AFRICA",
+        emoji: "🦁",
+        title: "야생의 낭만 개척자 · 아프리카",
+        sub: "남들 다 가는 곳 말고 진짜 인생샷",
+        desc: "흔한 핫플보다 ‘평생 기억에 남을 한 장면’을 쫓는 타입이에요. 붉은 사막과 사파리, 쏟아지는 별밤 앞에서 누구보다 크게 감동하는 모험가!",
+        cities: "케이프타운 · 세렝게티 · 마라케시",
+        buddy: "남아메리카 수집가",
+        color: "#B45309"
+      }
+    };
+
+    let idx = 0;
+    let tally = { asia: 0, europe: 0, north_america: 0, south_america: 0, oceania: 0, africa: 0 };
+    let currentResultKey = "asia";
+
+    const elIntro = document.getElementById("screen-intro");
+    const elQuiz = document.getElementById("screen-quiz");
+    const elResult = document.getElementById("screen-result");
+
+    function show(section) {
+      elIntro.classList.add("hidden");
+      elQuiz.classList.add("hidden");
+      elResult.classList.add("hidden");
+      section.classList.remove("hidden");
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[idx];
+      const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+      document.getElementById("q-step").textContent = `Q${idx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("q-pct").textContent = `${pct}%`;
+      document.getElementById("bar-fill").style.width = `${pct}%`;
+      document.getElementById("q-title").textContent = item.q;
+
+      const box = document.getElementById("q-options");
+      box.innerHTML = "";
+      item.opts.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt.text;
+        btn.onclick = () => {
+          Object.entries(opt.scores).forEach(([k, v]) => {
+            tally[k] = (tally[k] || 0) + v;
+          });
+          idx += 1;
+          if (idx < QUESTIONS.length) {
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function makeStampSVG(res) {
+      return `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-10 50 50)">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="${res.color}" stroke-width="3.5" stroke-dasharray="6 3"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="${res.color}" stroke-width="1.5"/>
+            <text x="50" y="45" text-anchor="middle" font-size="24">${res.emoji}</text>
+            <text x="50" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="${res.color}">${res.badge}</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function showResult() {
+      const sorted = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+      currentResultKey = sorted[0][0];
+      const res = RESULTS[currentResultKey];
+
+      try { localStorage.setItem("last_travel_result", currentResultKey); } catch (e) {}
+
+      document.getElementById("r-code").textContent = res.code;
+      document.getElementById("r-title").textContent = `${res.emoji} ${res.title.split(" · ")[0]}`;
+      document.getElementById("r-sub").textContent = res.sub;
+      document.getElementById("r-desc").textContent = res.desc;
+      document.getElementById("r-cities").textContent = res.cities;
+      document.getElementById("r-buddy").textContent = res.buddy;
+      document.getElementById("r-stamp").innerHTML = makeStampSVG(res);
+      document.getElementById("share-text-box").classList.add("hidden");
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'travel_test_result', { continent: currentResultKey });
+      }
+
+      show(elResult);
+    }
+
+    function drawCardCanvas() {
+      const res = RESULTS[currentResultKey];
+      const canvas = document.getElementById("share-canvas");
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#F6F2EA";
+      ctx.fillRect(0, 0, 900, 1120);
+
+      ctx.fillStyle = "#FFFDF9";
+      ctx.beginPath();
+      ctx.roundRect(60, 60, 780, 1000, 36);
+      ctx.fill();
+
+      ctx.fillStyle = "#132238";
+      ctx.beginPath();
+      ctx.roundRect(60, 60, 780, 96, [36, 36, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = "bold 24px monospace";
+      ctx.fillText("BOARDING PASS · SIMUL LAB", 104, 118);
+
+      ctx.fillStyle = res.color;
+      ctx.font = "bold 24px monospace";
+      ctx.fillText(res.code, 104, 224);
+
+      ctx.fillStyle = "#132238";
+      ctx.font = "bold 46px sans-serif";
+      ctx.fillText(`${res.emoji} ${res.title.split(" · ")[0]}`, 104, 296);
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = "28px sans-serif";
+      ctx.fillText(res.sub, 104, 348);
+
+      ctx.strokeStyle = "#E5DED2";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath();
+      ctx.moveTo(104, 405);
+      ctx.lineTo(796, 405);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#1E293B";
+      ctx.font = "30px sans-serif";
+      const chars = res.desc.split("");
+      let line = "";
+      let y = 480;
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > 680) {
+          ctx.fillText(line, 104, y);
+          line = chars[i];
+          y += 48;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, 104, y);
+
+      ctx.fillStyle = "#EFE9DE";
+      ctx.beginPath();
+      ctx.roundRect(104, 790, 330, 140, 22);
+      ctx.roundRect(466, 790, 330, 140, 22);
+      ctx.fill();
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("찰떡 추천 여행지", 132, 836);
+      ctx.fillText("여행 케미 베프", 494, 836);
+
+      ctx.fillStyle = "#132238";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(res.cities, 132, 888);
+      ctx.fillText(res.buddy, 494, 888);
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "22px sans-serif";
+      ctx.fillText("나랑 딱 맞는 여행지 테스트", 104, 1005);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    document.getElementById("btn-start").onclick = () => {
+      idx = 0;
+      tally = { asia: 0, europe: 0, north_america: 0, south_america: 0, oceania: 0, africa: 0 };
+      renderQuestion();
+      show(elQuiz);
+    };
+
+    document.getElementById("btn-retry").onclick = () => {
+      idx = 0;
+      tally = { asia: 0, europe: 0, north_america: 0, south_america: 0, oceania: 0, africa: 0 };
+      renderQuestion();
+      show(elQuiz);
+    };
+
+    document.getElementById("btn-copy").onclick = () => {
+      const res = RESULTS[currentResultKey];
+      const box = document.getElementById("share-text-box");
+      box.textContent = `나랑 딱 맞는 여행지는 [${res.emoji} ${res.title}]! 추천 여행지: ${res.cities}`;
+      box.classList.remove("hidden");
+    };
+
+    document.getElementById("btn-save").onclick = () => {
+      const url = drawCardCanvas();
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `travel-destination-${currentResultKey}.png`;
+      a.click();
+    };
+  </script>
+</body>
+</html>
