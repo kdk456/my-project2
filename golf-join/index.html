@@ -209,6 +209,30 @@ h2{margin:7px 0 0;font-size:23px;font-weight:800;line-height:1.3;letter-spacing:
 .summary .v{font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all}
 .summary .sum-text{white-space:pre-line;font-size:12.5px;font-weight:600;line-height:1.62;letter-spacing:-.01em;color:var(--ink-soft);-webkit-user-select:text;user-select:text}
 .summary .sum-text::selection{background:var(--gold-soft)}
+
+/* ── 카톡 이동 후 진행 안내 ────────────────── */
+.guide{position:relative;margin-top:12px;padding:13px 14px 12px;border:1.5px solid rgba(212,175,55,.75);border-radius:16px;background:linear-gradient(158deg,#1C4E37,#123A2A 46%,#0A2317);color:#F4EEDC;box-shadow:0 20px 34px -24px rgba(3,20,12,.95),inset 0 1px 0 rgba(255,255,255,.09);overflow:hidden}
+.guide::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#8E6C1C,#F3DC96 38%,#D4AF37 62%,#8E6C1C)}
+.guide::after{content:"";position:absolute;top:-58px;right:-42px;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.3),rgba(212,175,55,0) 70%);pointer-events:none}
+.guide-head{position:relative;display:flex;align-items:center;gap:9px;min-width:0}
+.guide-ico{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:linear-gradient(180deg,#EFDA9B,#D4AF37 60%,#BC952A);color:#241B05;box-shadow:0 8px 16px -10px rgba(0,0,0,.9)}
+.guide-ico .ico{width:16px;height:16px}
+.guide-eyebrow{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;color:rgba(233,207,135,.92)}
+.guide-title{margin:1px 0 0;font-size:15.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:#FCF4DA}
+.guide-steps{position:relative;display:flex;flex-direction:column;gap:8px;margin:11px 0 0;padding:0;list-style:none}
+.g-step{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.g-no{display:grid;place-items:center;flex:0 0 18px;width:18px;height:18px;margin-top:1px;border:1px solid rgba(212,175,55,.8);border-radius:50%;background:rgba(212,175,55,.14);font-family:"Barlow Condensed",sans-serif;font-size:11.5px;font-weight:600;line-height:1;color:#F5DC95}
+.g-txt{min-width:0;margin:0;font-size:12.5px;line-height:1.55;color:rgba(244,238,220,.92);word-break:keep-all}
+.g-txt b{font-weight:800;color:#F8DE9A}
+.g-key{display:inline-block;margin:0 1px;padding:1px 5px;border:1px solid rgba(248,222,154,.6);border-radius:4px;background:rgba(212,175,55,.18);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;line-height:1.35;color:#FFEBB4}
+.g-note{position:relative;display:flex;gap:6px;margin:11px 0 0;padding:8px 10px;border-radius:9px;background:rgba(3,20,12,.42);font-size:11.5px;line-height:1.5;color:rgba(242,236,216,.84);word-break:keep-all}
+.g-note>span:first-child{flex:0 0 auto;color:rgba(233,207,135,.85)}
+.g-note b{font-weight:800;color:#F8DE9A}
+.g-tip{position:relative;margin:8px 0 0;font-size:11px;line-height:1.45;color:rgba(233,207,135,.72);word-break:keep-all}
+@media (prefers-color-scheme: dark){
+  .guide{background:linear-gradient(158deg,#235B41,#17452F 48%,#0E2B1E);border-color:rgba(217,182,87,.85);box-shadow:0 22px 38px -26px rgba(0,0,0,.95),0 0 26px -18px rgba(217,182,87,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+  .g-note{background:rgba(2,14,9,.5)}
+}
 .reset{align-self:center;margin-top:4px;padding:8px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* 복사 완료 토스트 (웹 전용) */
@@ -227,6 +251,10 @@ h2{margin:7px 0 0;font-size:23px;font-weight:800;line-height:1.3;letter-spacing:
   .pass-foot{font-size:9px}
   .pass-foot .r{display:none}
   .seal-name{font-size:9px}
+  .guide{padding:12px 12px 11px}
+  .guide-title{font-size:14.5px}
+  .g-txt{font-size:12px}
+  .g-note{font-size:11px}
   .room-title{font-size:12.5px}
   .room-time{font-size:22px}
   .pl{font-size:9px}
@@ -511,6 +539,33 @@ gtag('config', 'G-DSTPPN9GHX');
         <p class="v sum-text" id="sumText">아직 고른 게 없어요</p>
       </div>
 
+      <!-- 카톡 이동 후 진행 안내 -->
+      <div class="guide" aria-labelledby="guideTitle">
+        <div class="guide-head">
+          <span class="guide-ico" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span>
+          <div>
+            <p class="guide-eyebrow">HOW IT WORKS</p>
+            <p class="guide-title" id="guideTitle">카톡 이동 후 이렇게 진행돼요</p>
+          </div>
+        </div>
+        <ol class="guide-steps">
+          <li class="g-step">
+            <span class="g-no" aria-hidden="true">1</span>
+            <p class="g-txt" id="gCopyStep"><b>버튼을 누르면 신청서가 자동 복사</b>되고 카톡이 열려요.</p>
+          </li>
+          <li class="g-step">
+            <span class="g-no" aria-hidden="true">2</span>
+            <p class="g-txt">열리는 <b>1:1 오픈채팅방</b>에서 <span class="g-key">붙여넣기</span> 후 전송해요.</p>
+          </li>
+          <li class="g-step">
+            <span class="g-no" aria-hidden="true">3</span>
+            <p class="g-txt"><b>스마트스코어 캡처</b>와 직업 확인(명함·사원증 등)을 보내면 <b>인증 완료!</b></p>
+          </li>
+        </ol>
+        <p class="g-note"><span aria-hidden="true">※</span><span>개인정보는 운영자만 <b>비공개 확인</b> 후, 조인 단톡방으로 초대해 드려요.</span></p>
+        <p class="g-tip">붙여넣기가 안 보이면 카톡 입력창을 길게 눌러 [붙여넣기]를 골라 주세요.</p>
+      </div>
+
       <div class="actions">
         <a class="btn" id="applyBtn" href="https://open.kakao.com/o/sSyqdy0i" target="_blank" rel="noopener">
           <svg class="ico"><use href="#i-chat"/></svg>오픈채팅으로 인증 신청
@@ -519,7 +574,7 @@ gtag('config', 'G-DSTPPN9GHX');
           <svg class="ico"><use href="#i-down"/></svg>뱃지 카드 이미지로 저장
         </button>
       </div>
-      <p class="hint" id="applyHint" style="text-align:center">버튼을 누르면 내 선택 내용이 복사되고 오픈채팅방이 열려요.<br>붙여넣은 뒤 스마트스코어 캡처를 보내 주세요.</p>
+      <p class="hint" id="applyHint" style="text-align:center">자동 복사가 안 되면 위 요약 박스를 길게 눌러 직접 붙여넣어 주세요.<br>인증이 끝나면 조인 단톡방으로 초대해 드려요.</p>
       <p class="hint" style="text-align:center">저장한 카드는 스레드·당근에 올리기 좋아요.</p>
       <button class="reset" type="button" id="resetBtn">입력 지우고 처음부터</button>
     </section>
