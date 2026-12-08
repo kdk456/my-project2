@@ -366,7 +366,7 @@
 
 <div class="bottom-bar">
   <a class="action-link secondary" href="https://www.threads.com/@agdanggeobug" target="_blank" rel="noopener">스레드에서 작가 모집 보기</a>
-  <button class="action-link primary" type="button" id="openchat-soon">1:1 오픈채팅 준비 중</button>
+  <a class="action-link primary" href="https://open.kakao.com/o/sIWowD0i" target="_blank" rel="noopener">작가 출품 · 입찰 문의</a>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -531,10 +531,6 @@ document.getElementById("gallery").addEventListener("click", e => {
     render();
     showToast(`🎉 ${nextBid.toLocaleString()}원 입찰 완료!`);
   }
-});
-
-document.getElementById("openchat-soon").addEventListener("click", () => {
-  showToast("1기 작가 모집 중! 곧 1:1 오픈채팅이 열립니다");
 });
 
 render();
