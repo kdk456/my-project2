@@ -236,6 +236,36 @@
     text-decoration: none;
   }
   .yt-cta:active { background: var(--cyan-soft); }
+  .aff-box {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid rgba(255, 198, 92, 0.34);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 198, 92, 0.10), rgba(255, 198, 92, 0.03));
+  }
+  .aff-head { font-size: 14.5px; font-weight: 800; color: var(--amber); line-height: 1.4; }
+  .aff-text { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .aff-btn {
+    display: block;
+    margin-top: 12px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: var(--amber);
+    color: #221604;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+  }
+  .aff-btn:active { opacity: 0.9; }
+  .aff-btn-alt {
+    margin-top: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 198, 92, 0.55);
+    color: var(--amber);
+  }
+  .aff-btn-alt:active { background: rgba(255, 198, 92, 0.10); }
+  .aff-disc { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
   .footer-note {
     text-align: center;
     font-size: 11.5px;
@@ -302,6 +332,14 @@
       <button class="btn-secondary" onclick="shareTest()">테스트 링크 공유하기</button>
       <button class="btn-secondary" onclick="restartTest()">다시 체크하기</button>
       <div id="save-toast" class="toast"></div>
+    </div>
+
+    <div class="aff-box">
+      <div class="aff-head">🦷 치과 가기 전 · 집에서 챙기는 구강 관리</div>
+      <p class="aff-text">치과 다녀온 뒤에도 이어가기 좋은 구강 관리템, 두 개 골라봤어요.</p>
+      <a class="aff-btn" href="https://link.coupang.com/a/jk1Oa8YuqG" target="_blank" rel="noopener noreferrer" onclick="trackCoupangClick('oral_irrigator', 'https://link.coupang.com/a/jk1Oa8YuqG')">구강세정기 추천 보러가기 →</a>
+      <a class="aff-btn aff-btn-alt" href="https://link.coupang.com/a/jk1QfnHGMK" target="_blank" rel="noopener noreferrer" onclick="trackCoupangClick('toothpaste', 'https://link.coupang.com/a/jk1QfnHGMK')">치약 추천 보러가기 →</a>
+      <p class="aff-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
 
     <a class="yt-cta" href="https://www.youtube.com/@시뮬연구소" target="_blank" rel="noopener">▶ 유튜브 「시뮬연구소」 채널 보러가기</a>
@@ -500,6 +538,18 @@ function finish() {
 }
 
 function restartTest() { startTest(); }
+
+function trackCoupangClick(item, url) {
+  const res = window.__currentDentalRes || {};
+  if (typeof gtag === 'function') {
+    gtag('event', 'coupang_partner_click', {
+      link_url: url,
+      item_name: item,
+      placement: 'dental_check_result',
+      dental_type: res.key || 'unknown'
+    });
+  }
+}
 
 const SHARE_URL = "https://kdk456.github.io/my-project2/dental-check/";
 
