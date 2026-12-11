@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 회의방</title>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--fg:#1c1c1a;--sub:#66665f;--line:#ddddd5;--acc:#2f6f4f}
+@media (prefers-color-scheme:dark){:root{--bg:#121312;--card:#1d1f1d;--fg:#ececE6;--sub:#a0a298;--line:#33362f;--acc:#7fcf9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{color:var(--sub);margin:0 0 16px}
+details,.box,.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ai{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;margin-top:12px;align-items:center}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+textarea{min-height:90px}
+button{cursor:pointer}
+#go{background:var(--acc);color:var(--bg);border:0;font-weight:700;margin-top:8px}
+button:disabled{opacity:.5}
+.who{font-weight:700;color:var(--acc);margin-bottom:4px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.final{border:2px solid var(--acc)}
+#status{color:var(--sub);margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 회의방</h1>
+<p class="sub">안건을 넣으면 AI들이 서로 검토하고 결론을 냅니다. 키가 없으면 체험 모드(예시 답변)로 돌아갑니다.</p>
+
+<details>
+<summary>API 키 설정</summary>
+<p class="sub">키는 이 화면에만 남고 저장하지 않습니다. 새로고침하면 지워집니다. 이 파일에 키를 적어 넣거나, 키를 넣은 화면을 남에게 보여주지 마세요.</p>
+<div id="settings"></div>
+</details>
+
+<div class="box">
+<textarea id="topic" placeholder="예: 도쿄 롱디 1초 문 대본의 첫 3초를 더 세게 만들 방법"></textarea>
+<button id="go">회의 시작</button>
+</div>
+<div id="status" role="status"></div>
+<div id="log"></div>
+<button id="copy" hidden>결론 복사</button>
+</main>
+
+<script>
+const AIS = {
+  claude: {name:'클로드', model:'claude-sonnet-5-5'},
+  gpt: {name:'GPT', model:'gpt-5.5'},
+  gemini: {name:'제미나이', model:'gemini-3.8-flash'}
+};
+const $ = s => document.querySelector(s);
+
+for (const [id, ai] of Object.entries(AIS)) {
+  const d = document.createElement('div');
+  d.className = 'ai';
+  d.innerHTML = `<input type="checkbox" id="use-${id}" checked><label for="use-${id}">${ai.name} 참여</label>
+    <span>키</span><input type="password" id="key-${id}" autocomplete="off">
+    <span>모델</span><input id="model-${id}" value="${ai.model}" list="list-${id}"><datalist id="list-${id}"></datalist>
+    <span></span><button type="button" id="load-${id}">모델 목록 불러오기</button>`;
+  $('#settings').append(d);
+  $('#load-' + id).onclick = () => loadModels(id);
+}
+
+const key = id => $('#key-' + id).value.trim();
+
+function headers(id) {
+  if (id === 'claude') return {'x-api-key':key(id), 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true'};
+  if (id === 'gpt') return {authorization:'Bearer ' + key(id)};
+  return {'x-goog-api-key':key(id)};
+}
+
+async function request(url, options) {
+  const r = await fetch(url, {...options, signal:AbortSignal.timeout(120000)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`${r.status} ${j.error?.message || r.statusText}`);
+  return j;
+}
+
+async function loadModels(id) {
+  if (!key(id)) return status(AIS[id].name + ' 키를 먼저 넣어주세요.');
+  const url = {claude:'https://api.anthropic.com/v1/models?limit=100', gpt:'https://api.openai.com/v1/models', gemini:'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200'}[id];
+  try {
+    const j = await request(url, {headers:headers(id)});
+    const names = (j.data || j.models || []).map(m => (m.id || m.name).replace(/^models\//, '')).sort();
+    $('#list-' + id).replaceChildren(...names.map(n => new Option(n, n)));
+    status(`${AIS[id].name} 모델 ${names.length}개를 불러왔습니다. 모델 칸을 비우고 누르면 목록이 보입니다.`);
+  } catch (e) { status(AIS[id].name + ' 목록 오류: ' + e.message); }
+}
+
+async function ask(id, system, prompt) {
+  const model = $('#model-' + id).value.trim();
+  const post = (url, body) => request(url, {method:'POST', headers:{'content-type':'application/json', ...headers(id)}, body:JSON.stringify(body)});
+  let text;
+  if (id === 'claude') {
+    const j = await post('https://api.anthropic.com/v1/messages', {model, max_tokens:4000, system, messages:[{role:'user', content:prompt}]});
+    text = j.content?.filter(c => c.type === 'text').map(c => c.text).join('');
+  } else if (id === 'gpt') {
+    const j = await post('https://api.openai.com/v1/chat/completions', {model, max_completion_tokens:4000, messages:[{role:'system', content:system}, {role:'user', content:prompt}]});
+    text = j.choices?.[0]?.message?.content;
+  } else {
+    const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {systemInstruction:{parts:[{text:system}]}, contents:[{role:'user', parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:4000}});
+    text = j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('');
+  }
+  if (!text) throw new Error('빈 답변이 왔습니다. 모델 이름을 확인해 주세요.');
+  return text;
+}
+
+function status(t) { $('#status').textContent = t; }
+
+function show(who, text, final) {
+  const d = document.createElement('div');
+  d.className = 'msg' + (final ? ' final' : '');
+  const w = document.createElement('div'); w.className = 'who'; w.textContent = who;
+  const t = document.createElement('div'); t.className = 'text'; t.textContent = text;
+  d.append(w, t); $('#log').append(d);
+}
+
+let conclusion = '';
+$('#go').onclick = async () => {
+  const topic = $('#topic').value.trim();
+  if (!topic) return status('안건을 먼저 적어주세요.');
+  const checked = Object.keys(AIS).filter(id => $('#use-' + id).checked);
+  const demo = !Object.keys(AIS).some(key);
+  const team = demo ? checked : checked.filter(key);
+  if (team.length < 2) return status('AI가 2개 이상 필요합니다. 참여 체크와 키를 확인해 주세요.');
+
+  $('#go').disabled = true; $('#log').replaceChildren(); $('#copy').hidden = true;
+  const system = '너는 AI 회의 참가자다. 한국어로 500자 안에서 답해. 무조건 동의하지 말고, 확인하지 못한 사실은 추측이라고 밝혀.';
+  const steps = [
+    {id:team[0], label:'제안', task:'안건에 대한 추천안과 이유를 말해.'},
+    ...team.slice(1).map(id => ({id, label:'검토', task:'앞선 발언의 약점과 틀렸을 수 있는 부분을 짚고 대안을 말해.'})),
+    {id:team[0], label:'결론', task:'검토를 반영해 최종 추천안 1개를 정하고, 의견이 갈린 부분과 사용자가 결정할 것을 따로 적어.'}
+  ];
+  let history = '';
+  try {
+    for (const [i, s] of steps.entries()) {
+      status(`${AIS[s.id].name} ${s.label} 중… (${i + 1}/${steps.length})`);
+      const text = demo
+        ? (await new Promise(r => setTimeout(r, 500)), `(예시 답변) ${s.task}\n실제 키를 넣으면 이 자리에 ${AIS[s.id].name}의 답이 나옵니다.`)
+        : await ask(s.id, system, `안건: ${topic}\n\n지금까지의 회의:\n${history || '(없음)'}\n\n네 역할: ${s.task}`);
+      history += `[${AIS[s.id].name} · ${s.label}]\n${text}\n\n`;
+      const final = i === steps.length - 1;
+      if (final) conclusion = text;
+      show(`${AIS[s.id].name} · ${s.label}`, text, final);
+    }
+    status(demo ? '체험 모드로 끝났습니다.' : '회의가 끝났습니다.');
+    $('#copy').hidden = false;
+  } catch (e) {
+    status('중간에 멈췄습니다: ' + e.message);
+  }
+  $('#go').disabled = false;
+};
+
+$('#copy').onclick = () => navigator.clipboard.writeText(conclusion).then(() => status('결론을 복사했습니다.'), () => status('복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.'));
+</script>
+</body>
+</html>
